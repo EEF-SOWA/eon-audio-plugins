@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EON Audio — Plugin Catalog</title>
-  <meta name="description" content="Unified catalog of 22 EON Audio plugins across 20 repositories: EQs, dynamics, console summing, mastering, spatial FX, synthesizers, and MIDI utilities.">
+  <meta name="description" content="Unified catalog of 19 EON Audio plugins across 18 repositories: EQs, dynamics, console summing, mastering, spatial FX, synthesizers, and MIDI utilities.">
   <style>
     :root {
       --bg: #0c0f14;
@@ -988,7 +988,7 @@
         <div>
           <h2 class="hero-title" id="heroTitle">Studio DSP &amp; Instrument Suite</h2>
           <p class="hero-desc" id="heroDesc">
-            All 22 audio plugins, synthesizers, and utilities across 20 EON Audio repositories — built in Rust and C++20.
+            All 19 audio plugins, synthesizers, and utilities across 18 EON Audio repositories — built in Rust and C++20.
           </p>
         </div>
 
@@ -1030,7 +1030,6 @@
       <div id="footerNote">EON Audio Plugin Suite &middot; Self-contained catalog (no external CDNs).</div>
       <div class="footer-links">
         <a href="catalog.json" target="_blank" rel="noopener">catalog.json</a>
-        <a href="https://github.com/eefsowa-source" target="_blank" rel="noopener">eefsowa-source</a>
         <a href="https://github.com/EEF-SOWA" target="_blank" rel="noopener">EEF-SOWA</a>
       </div>
     </div>
@@ -1111,9 +1110,9 @@
   <script>
     const CATALOG = {
   "suite": "EON Audio Plugin Catalog",
-  "repositoryCount": 20,
-  "pluginCount": 22,
-  "screenshotCount": 24,
+  "repositoryCount": 18,
+  "pluginCount": 19,
+  "screenshotCount": 21,
   "categories": [
     {
       "id": "EQ & Tone",
@@ -1160,7 +1159,7 @@
       "stack": "C++20 / JUCE 8",
       "license": "AGPL-3.0",
       "visibility": "public",
-      "githubUrl": "https://github.com/eefsowa-source/Fullteq",
+      "githubUrl": "https://github.com/EEF-SOWA/Fullteq",
       "screenshots": [
         {
           "src": "screenshots/fullteq.png",
@@ -1200,7 +1199,7 @@
       "stack": "C++20 / JUCE 8",
       "license": "GPL-3.0 (JUCE AGPLv3)",
       "visibility": "public",
-      "githubUrl": "https://github.com/eefsowa-source/eon-audio-god",
+      "githubUrl": "https://github.com/EEF-SOWA/eon-audio-god",
       "screenshots": [
         {
           "src": "screenshots/eon-1073-god.png",
@@ -1240,7 +1239,7 @@
       "stack": "C++20 / JUCE 8",
       "license": "GPL-3.0 (JUCE AGPLv3)",
       "visibility": "public",
-      "githubUrl": "https://github.com/eefsowa-source/eon-audio-god",
+      "githubUrl": "https://github.com/EEF-SOWA/eon-audio-god",
       "screenshots": [
         {
           "src": "screenshots/eon-737-god.png",
@@ -1266,46 +1265,6 @@
       ],
       "validationEn": "Passes CTest (zero-allocation processBlock & ASan/UBSan DSP checks), pluginval strictness 10 (VST3 & AU), and auval -strict -stress 20. DAW session not tested on latest revision.",
       "validationKo": "CTest(무할당 processBlock 및 ASan/UBSan DSP 테스트 포함), pluginval strictness 10(VST3/AU), auval -strict -stress 20 통과. 최신 리비전 DAW 세션 미검증."
-    },
-    {
-      "id": "ee-1073",
-      "repo": "EEVE1073-private",
-      "name": "EE-1073",
-      "category": "EQ & Tone",
-      "formats": [
-        "VST3",
-        "AU",
-        "Standalone"
-      ],
-      "stack": "C++20 / JUCE 9",
-      "license": "Unlicensed (TBD)",
-      "visibility": "private-prep",
-      "githubUrl": "https://github.com/eefsowa-source/EEVE1073-private",
-      "screenshots": [
-        {
-          "src": "screenshots/ee-1073.png",
-          "labelEn": "EE-1073 Channel Strip",
-          "labelKo": "EE-1073 채널 스트립"
-        }
-      ],
-      "taglineEn": "Behavioral mic-preamp and 3-band EQ channel strip with 4× polyphase oversampling and JUCE-free DSP core.",
-      "taglineKo": "4× 폴리페이즈 오버샘플링과 독립형 DSP 코어를 갖춘 마이크 프리앰프 및 3밴드 EQ 채널 스트립.",
-      "summaryEn": "EE-1073 is a behavioral mic-preamp and 3-band EQ channel strip for macOS Universal 2. Its JUCE-free shared DSP core (also reusable by an optional Max external) runs at 4× half-band polyphase IIR oversampling with drive-dependent even harmonics, switched HPF, low/high shelves, and a gain-coupled mid bell.",
-      "summaryKo": "EE-1073은 macOS Universal 2용 마이크 프리앰프 및 3밴드 EQ 채널 스트립입니다. 선택적 Max 익스터널과 공유되는 JUCE 독립형 DSP 코어가 4× 하프밴드 폴리페이즈 IIR 오버샘플링으로 동작하며, 드라이브 연동 짝수 배음·스위치형 HPF·로우/하이 셸프·게인 연동 미드 벨을 제공합니다.",
-      "highlightsEn": [
-        "Drive-dependent preamp saturation (-20 to +30 dB) with even-harmonic growth",
-        "12 kHz high shelf (±16 dB), 6-frequency gain-coupled mid bell (±18 dB), 4-frequency low shelf (±16 dB), and 4-step HPF",
-        "4× half-band polyphase IIR oversampling with latency reporting, EQL bypass, and phase invert",
-        "Standalone JUCE-free C++20 DSP core shared across plug-in and optional Max external"
-      ],
-      "highlightsKo": [
-        "입력 드라이브(-20~+30 dB)에 비례해 짝수 배음이 증가하는 프리앰프 새추레이션",
-        "12 kHz 하이 셸프(±16 dB), 6단 게인 연동 미드 벨(±18 dB), 4단 로우 셸프(±16 dB), 4단 HPF",
-        "레이턴시 보고 지원 4× 하프밴드 폴리페이즈 IIR 오버샘플링, EQL 바이패스, 위상 반전",
-        "플러그인과 선택적 Max 익스터널이 공유하는 JUCE 독립형 C++20 DSP 코어"
-      ],
-      "validationEn": "Universal 2 Release build passes, CTest 5/5 passed, pluginval 1.0.4 strictness 10 (VST3) passed. auval, Max external, and DAW listening tests not run on latest revision.",
-      "validationKo": "Universal 2 릴리스 빌드, CTest 5/5, pluginval 1.0.4 strictness 10(VST3) 통과. 최신 리비전 auval·Max 익스터널·DAW 청음 테스트 미실행."
     },
     {
       "id": "eon-eq",
@@ -1356,9 +1315,9 @@
         "Standalone"
       ],
       "stack": "C++20 / iPlug2",
-      "license": "Unlicensed (TBD)",
+      "license": "MIT",
       "visibility": "public",
-      "githubUrl": "https://github.com/eefsowa-source/ii76",
+      "githubUrl": "https://github.com/EEF-SOWA/ii76",
       "screenshots": [
         {
           "src": "screenshots/ii76.png",
@@ -1386,46 +1345,6 @@
       "validationKo": "오프라인 DSP 테스트 스위트 13/13 통과, pluginval strictness 10(VST3) 및 auval(aufx Ee11 EEFL) 통과, Rust UI 프로토타입 24/24 테스트 통과. 라이브 DAW·블라인드 A/B 대기 중."
     },
     {
-      "id": "ee-1176",
-      "repo": "EEVE1073-private",
-      "name": "EE-1176",
-      "category": "Dynamics & Color",
-      "formats": [
-        "VST3",
-        "AU",
-        "Standalone"
-      ],
-      "stack": "C++20 / JUCE 9",
-      "license": "Unlicensed (TBD)",
-      "visibility": "private-prep",
-      "githubUrl": "https://github.com/eefsowa-source/EEVE1073-private",
-      "screenshots": [
-        {
-          "src": "screenshots/ee-1176.png",
-          "labelEn": "EE-1176 Compressor Panel",
-          "labelKo": "EE-1176 컴프레서 패널"
-        }
-      ],
-      "taglineEn": "Dual-mono FET-style feedback compressor with ratio-dependent threshold and 4× polyphase oversampling.",
-      "taglineKo": "레이시오 연동 스레숄드와 4× 폴리페이즈 오버샘플링을 갖춘 듀얼 모노 FET 피드백 컴프레서.",
-      "summaryEn": "EE-1176 is a behavioral FET-style feedback compressor paired with EE-1073 in the `EEVE1073-private` repository. It combines a feedback detector, ratio-dependent threshold, soft knee, and gain-reduction-coupled saturation inside a JUCE-free C++20 core running at 4× half-band polyphase IIR oversampling.",
-      "summaryKo": "EE-1176은 `EEVE1073-private` 저장소에서 EE-1073과 함께 제공되는 FET 피드백 컴프레서입니다. 피드백 디텍터, 레이시오 연동 스레숄드, 소프트 니, 게인 리덕션 연동 새추레이션을 JUCE 독립형 C++20 코어와 4× 하프밴드 폴리페이즈 IIR 오버샘플링으로 구현했습니다.",
-      "highlightsEn": [
-        "Feedback detector with ratio-dependent threshold and soft-knee compression curve",
-        "Saturation stage that tracks instantaneous gain reduction",
-        "Independent dual-mono channel detection inside a 4× oversampled JUCE-free DSP core",
-        "macOS Universal 2 (arm64 + x86_64) VST3, AU, and Standalone targets"
-      ],
-      "highlightsKo": [
-        "레이시오 연동 스레숄드와 소프트 니 커브를 갖춘 피드백 디텍터",
-        "실시간 게인 리덕션을 추종하는 비선형 새추레이션 스테이지",
-        "4× 오버샘플링 JUCE 독립형 DSP 코어 기반 독립 듀얼 모노 디텍션",
-        "macOS Universal 2(arm64 + x86_64) VST3, AU, Standalone 타깃"
-      ],
-      "validationEn": "Universal 2 Release build passes, CTest 5/5 passed, pluginval 1.0.4 strictness 10 (VST3) passed. auval and DAW listening tests not run on latest revision.",
-      "validationKo": "Universal 2 릴리스 빌드, CTest 5/5, pluginval 1.0.4 strictness 10(VST3) 통과. 최신 리비전 auval 및 DAW 청음 테스트 미실행."
-    },
-    {
       "id": "tube-comp",
       "repo": "Tube-comp",
       "name": "EON-Vari mu DSP",
@@ -1436,9 +1355,9 @@
         "Standalone"
       ],
       "stack": "C++20 / JUCE 9",
-      "license": "Unlicensed (TBD)",
+      "license": "AGPL-3.0",
       "visibility": "public",
-      "githubUrl": "https://github.com/eefsowa-source/Tube-comp",
+      "githubUrl": "https://github.com/EEF-SOWA/Tube-comp",
       "screenshots": [
         {
           "src": "screenshots/tube-comp.png",
@@ -1476,9 +1395,9 @@
         "Standalone"
       ],
       "stack": "Rust / nice-plug + egui",
-      "license": "ISC (Cargo.toml only)",
+      "license": "ISC",
       "visibility": "public",
-      "githubUrl": "https://github.com/eefsowa-source/silk",
+      "githubUrl": "https://github.com/EEF-SOWA/silk",
       "screenshots": [
         {
           "src": "screenshots/silk.png",
@@ -1516,7 +1435,7 @@
         "Standalone"
       ],
       "stack": "C++20 / JUCE 8",
-      "license": "Unlicensed (TBD)",
+      "license": "AGPL-3.0",
       "visibility": "public",
       "githubUrl": "https://github.com/EEF-SOWA/YinYeng",
       "screenshots": [
@@ -1558,7 +1477,7 @@
       "stack": "Rust / nih-plug + egui",
       "license": "ISC (VST3: GPL-3.0)",
       "visibility": "public",
-      "githubUrl": "https://github.com/eefsowa-source/console-sum",
+      "githubUrl": "https://github.com/EEF-SOWA/console-sum",
       "screenshots": [
         {
           "src": "screenshots/console-sum-channel.png",
@@ -1601,9 +1520,9 @@
         "Standalone"
       ],
       "stack": "C++20 / JUCE 8",
-      "license": "Unlicensed (TBD)",
+      "license": "AGPL-3.0",
       "visibility": "public",
-      "githubUrl": "https://github.com/eefsowa-source/EEC",
+      "githubUrl": "https://github.com/EEF-SOWA/EEC",
       "screenshots": [
         {
           "src": "screenshots/eec-channel.png",
@@ -1636,9 +1555,9 @@
       "validationKo": "DSP·레지스트리·링크·오프스크린 UI 테스트 및 양쪽 VST3 pluginval strictness 10(에디터 포함) 통과. auval 및 DAW 청음 테스트 대기 중."
     },
     {
-      "id": "neural-master",
-      "repo": "ai-mastering",
-      "name": "Neural Master",
+      "id": "neural-track",
+      "repo": "neural-track",
+      "name": "Neural Track",
       "category": "Console & Mastering",
       "formats": [
         "VST3",
@@ -1646,34 +1565,34 @@
         "Standalone"
       ],
       "stack": "Rust / nice-plug + egui",
-      "license": "ISC / GPL-3.0 (Unaligned)",
+      "license": "ISC",
       "visibility": "public",
-      "githubUrl": "https://github.com/eefsowa-source/ai-mastering",
+      "githubUrl": "https://github.com/EEF-SOWA/neural-track",
       "screenshots": [
         {
-          "src": "screenshots/neural-master.png",
-          "labelEn": "Neural Master Editor",
-          "labelKo": "Neural Master 에디터"
+          "src": "screenshots/neural-track.png",
+          "labelEn": "Neural Track Editor",
+          "labelKo": "Neural Track 에디터"
         }
       ],
-      "taglineEn": "On-device AI-assisted mastering plugin (with companion Neural Track) for reference tone matching, glue, width, and peak ceiling.",
+      "taglineEn": "On-device AI-assisted mastering plugin (with companion Neural Track Send) for reference tone matching, glue, width, and peak ceiling.",
       "taglineKo": "레퍼런스 톤 매칭, 글루, 스테레오 폭, 라우드니스·피크 실링을 온디바이스로 제안하는 AI 보조 마스터링 플러그인.",
-      "summaryEn": "Neural Master (0.1.0, accompanied by `Neural Track` in the same workspace) is an on-device mastering plugin written in Rust with nice-plug and egui. It analyzes your mix, suggests transparent gain staging, glue, width, and drag-and-drop WAV reference tone matching, writes every suggestion into inspectable manual controls, and caps peaks via a 4× oversampled limiter (120 samples latency at 48 kHz).",
-      "summaryKo": "Neural Master(0.1.0, 동일 워크스페이스에 보조 플러그인 `Neural Track` 포함)는 Rust(nice-plug + egui)로 작성된 온디바이스 AI 보조 마스터링 플러그인입니다. 믹스를 분석해 게인 스테이징·글루·폭·WAV 드래그앤드롭 레퍼런스 톤 매칭을 제안하고 모든 제안을 수동 컨트롤에 투명하게 반영하며, 4× 오버샘플링 리미터(48 kHz 기준 120샘플 레이턴시)로 실링을 제어합니다.",
+      "summaryEn": "Neural Track (0.1.0, accompanied by `Neural Track Send` in the same workspace) is an on-device mastering plugin written in Rust with nice-plug and egui. It analyzes your mix, suggests transparent gain staging, glue, width, and drag-and-drop WAV reference tone matching, writes every suggestion into inspectable manual controls, and caps peaks via a 4× oversampled limiter (120 samples latency at 48 kHz).",
+      "summaryKo": "Neural Track(0.1.0, 동일 워크스페이스에 보조 플러그인 `Neural Track Send` 포함)는 Rust(nice-plug + egui)로 작성된 온디바이스 AI 보조 마스터링 플러그인입니다. 믹스를 분석해 게인 스테이징·글루·폭·WAV 드래그앤드롭 레퍼런스 톤 매칭을 제안하고 모든 제안을 수동 컨트롤에 투명하게 반영하며, 4× 오버샘플링 리미터(48 kHz 기준 120샘플 레이턴시)로 실링을 제어합니다.",
       "highlightsEn": [
         "100% on-device mix analysis with transparent, editable suggestions written directly into manual controls",
         "Drag-and-drop WAV reference tone matching (first 60 s) plus target loudness and 4× oversampled peak limiter",
-        "Companion `Neural Track` plugin streams multi-track hints over local link to `Neural Master`",
+        "Companion `Neural Track Send` plugin streams multi-track hints over local link to `Neural Track`, with `Role` and `Send` parameters",
         "18-state automated headless UI layout test suite verifying text legibility and 32 px hit targets"
       ],
       "highlightsKo": [
         "모든 AI 제안을 수동 컨트롤로 투명하게 확인·수정할 수 있는 100% 온디바이스 분석",
         "WAV 드래그앤드롭 레퍼런스 톤 매칭(앞 60초) 및 타깃 라우드니스·4× 오버샘플링 피크 리미터",
-        "로컬 링크로 트랙 힌트를 전송하는 보조 플러그인 `Neural Track` 포함",
+        "로컬 링크로 트랙 힌트를 전송하는 보조 플러그인 `Neural Track Send` 포함(`Role`·`Send` 파라미터 제공)",
         "18가지 UI 상태에서 텍스트 잘림과 32 px 클릭 영역을 자동 검증하는 헤드리스 테스트"
       ],
-      "validationEn": "144 workspace tests & clippy pass; pluginval strictness 10 passes (Master & Track VST3); clap-validator passes on Neural Master (34/34) but 2 failures remain on Neural Track. Early WIP; DAW & listening tests pending.",
-      "validationKo": "워크스페이스 테스트 144개 및 clippy 통과, pluginval strictness 10 통과(Master/Track VST3), clap-validator는 Neural Master 통과(34/34)·Neural Track 2건 실패. 초기 WIP 단계로 DAW·청음 테스트 대기 중."
+      "validationEn": "148 workspace tests pass (0 failed, 2 ignored) and clippy is warning-free. pluginval strictness 10 passes on both VST3 plugins; clap-validator passes on both CLAP plugins (34 passed, 0 failed each). Early WIP; DAW & listening tests pending.",
+      "validationKo": "워크스페이스 테스트 148개 통과(실패 0, 무시 2), clippy 경고 0건. pluginval strictness 10은 VST3 2종 모두 통과, clap-validator는 CLAP 2종 모두 통과(각 34개 통과, 실패 0). 초기 WIP 단계로 DAW·청음 테스트 대기 중."
     },
     {
       "id": "seedspace",
@@ -1688,7 +1607,7 @@
       "stack": "Rust / nih-plug + egui",
       "license": "GPL-3.0-or-later",
       "visibility": "public",
-      "githubUrl": "https://github.com/eefsowa-source/seedspace",
+      "githubUrl": "https://github.com/EEF-SOWA/seedspace",
       "screenshots": [
         {
           "src": "screenshots/seedspace.png",
@@ -1728,7 +1647,7 @@
       "stack": "Rust / nih-plug + egui",
       "license": "ISC (VST3: GPL-3.0)",
       "visibility": "public",
-      "githubUrl": "https://github.com/eefsowa-source/multi-fx-rack",
+      "githubUrl": "https://github.com/EEF-SOWA/multi-fx-rack",
       "screenshots": [
         {
           "src": "screenshots/multi-fx-rack.png",
@@ -1766,9 +1685,9 @@
         "Standalone"
       ],
       "stack": "C++20 / JUCE 8",
-      "license": "Unlicensed (TBD)",
+      "license": "AGPL-3.0",
       "visibility": "public",
-      "githubUrl": "https://github.com/eefsowa-source/aoi-yume",
+      "githubUrl": "https://github.com/EEF-SOWA/aoi-yume",
       "screenshots": [
         {
           "src": "screenshots/aoi-yume.png",
@@ -1805,9 +1724,9 @@
         "CLAP"
       ],
       "stack": "Rust / nice-plug + egui",
-      "license": "ISC (Cargo.toml only)",
+      "license": "ISC",
       "visibility": "public",
-      "githubUrl": "https://github.com/eefsowa-source/va-pirus",
+      "githubUrl": "https://github.com/EEF-SOWA/va-pirus",
       "screenshots": [
         {
           "src": "screenshots/va-pirus.png",
@@ -1847,7 +1766,7 @@
       "stack": "C++20 / JUCE 8",
       "license": "GPL-3.0 (JUCE AGPLv3)",
       "visibility": "public",
-      "githubUrl": "https://github.com/eefsowa-source/Mini-EEF",
+      "githubUrl": "https://github.com/EEF-SOWA/Mini-EEF",
       "screenshots": [
         {
           "src": "screenshots/mini-eef.png",
@@ -1875,48 +1794,8 @@
       "validationKo": "CTest 6/6(프리셋·실시간 계약·수치 DSP·배음·MIDI·레이아웃), pluginval strictness 10(VST3/AU), auval(aumu MnEf EEFL) 통과. DAW 청음 테스트 대기 중."
     },
     {
-      "id": "eonisya",
-      "repo": "EONisya-private",
-      "name": "EONisya (EON MOTIF6)",
-      "category": "Synthesizers & Instruments",
-      "formats": [
-        "VST3",
-        "AU",
-        "Standalone"
-      ],
-      "stack": "C++20 / JUCE 8",
-      "license": "Unlicensed (TBD)",
-      "visibility": "private-prep",
-      "githubUrl": "https://github.com/eefsowa-source/EONisya-private",
-      "screenshots": [
-        {
-          "src": "screenshots/eonisya.png",
-          "labelEn": "Perform Page Prototype",
-          "labelKo": "Perform 페이지 프로토타입"
-        }
-      ],
-      "taglineEn": "Early-stage 128-voice workstation-style polyphonic synthesizer prototype with 4-oscillator engine and SVF.",
-      "taglineKo": "4오실레이터 엔진과 공진 SVF를 탑재한 128보이스 워크스테이션 스타일 폴리포닉 신스 프로토타입.",
-      "summaryEn": "EONisya (appearing in hosts as `EON MOTIF6`) is an early-stage 128-voice polyphonic software synthesizer prototype built with C++20 and JUCE 8.0.14. Each voice runs four detuned `tanh`-shaped sine oscillators into a resonant low-pass state-variable filter with key follow, filter ADSR, post-filter drive, and parallel chorus/reverb sends across Perform, Voice, and Mixing pages.",
-      "summaryKo": "EONisya(호스트 표시명 `EON MOTIF6`)는 C++20과 JUCE 8.0.14로 개발 중인 128보이스 폴리포닉 신시사이저 프로토타입입니다. 각 보이스는 `tanh` 셰이핑된 4개의 디튠 사인 오실레이터, 키 팔로우·전용 ADSR이 달린 공진 로우패스 SVF, 드라이브, 병렬 코러스/리버브 센드를 갖추고 있으며 Perform·Voice·Mixing 페이지를 제공합니다.",
-      "highlightsEn": [
-        "128-voice polyphonic engine with quietest-voice stealing",
-        "Four detuned tanh-shaped oscillators per voice into a resonant low-pass SVF with key follow & filter ADSR",
-        "Parallel chorus and reverb send architecture across Perform, Voice, and Mixing tabs",
-        "Honest prototype status: workstation screen text, keyboard, and Song/Pattern tabs are layout placeholders"
-      ],
-      "highlightsKo": [
-        "가장 작은 볼륨의 보이스를 우선 할당 해제하는 128보이스 폴리포닉 엔진",
-        "보이스당 4개 디튠 tanh 오실레이터 + 키 팔로우·전용 ADSR 지원 공진 로우패스 SVF",
-        "Perform, Voice, Mixing 탭에 걸친 병렬 코러스·리버브 센드 구조",
-        "초기 프로토타입: LCD 텍스트·가상 건반·Song/Pattern 탭은 레이아웃 플레이스홀더 상태"
-      ],
-      "validationEn": "Release build passes, CTest RenderSmoke (1/1) passes, pluginval 1.0.4 strictness 10 (VST3) passes. auval and DAW session tests not run; AUv3 target untested.",
-      "validationKo": "릴리스 빌드, CTest RenderSmoke(1/1), pluginval 1.0.4 strictness 10(VST3) 통과. auval·DAW 세션 미실행, AUv3 타깃 미검증."
-    },
-    {
       "id": "seoul-dsp",
-      "repo": "Wavetable-private",
+      "repo": "seoul-dsp",
       "name": "SEOUL DSP",
       "category": "Synthesizers & Instruments",
       "formats": [
@@ -1925,9 +1804,9 @@
         "Standalone"
       ],
       "stack": "C++20 / JUCE 8",
-      "license": "Unlicensed (TBD)",
-      "visibility": "private-prep",
-      "githubUrl": "https://github.com/eefsowa-source/Wavetable-private",
+      "license": "AGPL-3.0",
+      "visibility": "public",
+      "githubUrl": "https://github.com/EEF-SOWA/seoul-dsp",
       "screenshots": [
         {
           "src": "screenshots/seoul-dsp.png",
@@ -1937,22 +1816,24 @@
       ],
       "taglineEn": "Three-oscillator hybrid wavetable synthesizer with 16×2048 drawable frames, 128-voice pool, and 90 visual themes.",
       "taglineKo": "직접 그릴 수 있는 16×2048 웨이브테이블, 128보이스 풀, 90종 에디터 룩을 갖춘 3오실레이터 하이브리드 신스.",
-      "summaryEn": "SEOUL DSP (`Wavetable-private` / `HybridWavetable`) is a three-oscillator hybrid wavetable synthesizer prototype for macOS 12+ Universal 2 built with C++20 and JUCE 8.0.14. Each oscillator morphs across 16 band-limited mip-mapped 2048-sample frames with direct waveform drawing, Shift-drag harmonic editing, audio import, up to 8 unison voices, multimode 6–24 dB/oct filter, arpeggiator, FX, and 90 editor themes.",
-      "summaryKo": "SEOUL DSP(`Wavetable-private` / `HybridWavetable`)는 C++20과 JUCE 8.0.14로 만든 macOS 12+ Universal 2용 3오실레이터 하이브리드 웨이브테이블 신스 프로토타입입니다. 대역 제한 밉맵이 적용된 16×2048 프레임 모핑, 파형 직접 그리기, Shift-드래그 하모닉 편집, 오디오 임포트, 오실레이터당 최대 8유니슨, 6~24 dB/oct 필터, 아르페지에이터, 90종 에디터 룩을 제공합니다.",
+      "summaryEn": "SEOUL DSP (`seoul-dsp` / `HybridWavetable`) is a three-oscillator hybrid wavetable synthesizer for macOS 12+ Universal 2 built with C++20 and JUCE 8.0.14. Each oscillator morphs across 16 band-limited mip-mapped 2048-sample frames with direct waveform drawing, Shift-drag harmonic editing, audio import, up to 8 unison voices, multimode 6–24 dB/oct filter, arpeggiator, FX, and 90 editor themes. Mod Wheel and Channel/Polyphonic Aftertouch add per-channel expression.",
+      "summaryKo": "SEOUL DSP(`seoul-dsp` / `HybridWavetable`)는 C++20과 JUCE 8.0.14로 만든 macOS 12+ Universal 2용 3오실레이터 하이브리드 웨이브테이블 신스입니다. 대역 제한 밉맵이 적용된 16×2048 프레임 모핑, 파형 직접 그리기, Shift-드래그 하모닉 편집, 오디오 임포트, 오실레이터당 최대 8유니슨, 6~24 dB/oct 필터, 아르페지에이터, 90종 에디터 룩을 제공합니다. 모드 휠과 채널/폴리포닉 애프터터치로 채널별 표현도 지원합니다.",
       "highlightsEn": [
         "3 band-limited wavetable oscillators morphing 16 frames × 2048 samples with up to 8 unison voices each (128-voice pool)",
         "Interactive waveform drawing, Shift-drag harmonic editing (with Undo/Redo), and audio-file import",
         "LP/HP/BP filter (6–24 dB/oct) with drive, dual ADSR, dual 5-shape LFOs, arpeggiator, delay, reverb, and width",
-        "MIDI CC Learn, 12 factory presets, A/B compare, and 90 pure-visual editor looks"
+        "Per-channel Mod Wheel (CC1), Channel/Polyphonic Aftertouch, and CC121 Reset All Controllers",
+        "MIDI CC Learn (a learned CC1 suppresses the default Mod Wheel routing), 12 factory presets, A/B compare, and 90 pure-visual editor looks"
       ],
       "highlightsKo": [
         "대역 제한 밉맵 16프레임×2048샘플 모핑 3오실레이터 및 각 최대 8유니슨(128보이스 풀)",
         "드래그 파형 그리기, Shift-드래그 하모닉 편집(Undo/Redo 지원), 오디오 파일 임포트",
         "6~24 dB/oct 드라이브 멀티모드 필터, 듀얼 ADSR/LFO, 아르페지에이터, 딜레이·리버브·스테레오 폭",
-        "MIDI CC Learn, 팩토리 프리셋 12종, A/B 비교, 90가지 비주얼 에디터 룩"
+        "채널별 모드 휠(CC1), 채널/폴리포닉 애프터터치, CC121 Reset All Controllers 지원",
+        "MIDI CC Learn(CC1을 학습시키면 기본 모드 휠 동작은 해제), 팩토리 프리셋 12종, A/B 비교, 90가지 비주얼 에디터 룩"
       ],
-      "validationEn": "Universal 2 Release build passes, pluginval 1.0.4 strictness 10 (VST3) passes. CTest 18/19 pass — `InitPatch` currently fails (-45.9 LUFS vs -18 ±1 target). auval & DAW session pending.",
-      "validationKo": "Universal 2 릴리스 빌드 및 pluginval 1.0.4 strictness 10(VST3) 통과. CTest는 18/19 통과(`InitPatch` 테스트가 -45.9 LUFS로 -18 ±1 기준 실패). auval 및 DAW 세션 대기 중."
+      "validationEn": "Clean Universal 2 Release build and 19/19 CTest pass (`InitPatch` -17.9 LUFS vs -18 ±1 target; all 12 factory presets pass). pluginval 1.0.4 strictness 10 passes on VST3 and AU; auval (aumu Hwbl Eona) passes. CpuBench 16-voice dense: 2.85x realtime. DAW session listening and Apple notarization pending.",
+      "validationKo": "Universal 2 클린 릴리스 빌드 및 CTest 19/19 통과(`InitPatch` -17.9 LUFS, 기준 -18 ±1, 팩토리 프리셋 12종 모두 통과). pluginval 1.0.4 strictness 10은 VST3·AU 모두 통과, auval(aumu Hwbl Eona) 통과. CpuBench 16보이스 dense 2.85배 실시간. DAW 세션 청음과 Apple 공증은 대기 중."
     },
     {
       "id": "la-spectrum",
@@ -2039,7 +1920,7 @@
       en: {
         brandSub: "Unified Audio Plugin Catalog",
         heroTitle: "Studio DSP & Instrument Suite",
-        heroDesc: "All 22 audio plugins, synthesizers, and utilities across 20 EON Audio repositories — built in Rust and C++20.",
+        heroDesc: "All 19 audio plugins, synthesizers, and utilities across 18 EON Audio repositories — built in Rust and C++20.",
         searchPlaceholder: "Search plugins, DSP, formats... (/)",
         all: "All",
         format: "Format",
@@ -2068,7 +1949,7 @@
       ko: {
         brandSub: "통합 오디오 플러그인 카탈로그",
         heroTitle: "스튜디오 DSP & 인스트루먼트 스위트",
-        heroDesc: "20개 EON Audio 저장소에 걸친 22개 오디오 플러그인·신시사이저·유틸리티 — Rust 및 C++20 기반.",
+        heroDesc: "18개 EON Audio 저장소에 걸친 19개 오디오 플러그인·신시사이저·유틸리티 — Rust 및 C++20 기반.",
         searchPlaceholder: "플러그인, DSP, 포맷 검색... (/)",
         all: "전체",
         format: "포맷",

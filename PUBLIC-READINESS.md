@@ -1,92 +1,83 @@
-# Pre-Public Readiness Checklist (EON Audio — 20 Repositories)
+# Public Readiness Checklist (EON Audio — 18 Repositories)
 
-Owner checklist summarizing concrete licensing, trademark, privacy/hygiene, and technical blockers observed across all 20 EON Audio plugin repositories before full public release or binary distribution.
+Owner checklist summarizing licensing, naming, privacy/hygiene, and technical items across the 18 EON Audio plugin repositories in the public catalog. All 18 are **public** under [`EEF-SOWA`](https://github.com/EEF-SOWA).
 
----
-
-## 1. Licensing & Third-Party Compliance (High Priority)
-
-### 1.1 Missing root `LICENSE` files (13 of 20 repositories)
-- [ ] **Rust repos declaring license only in `Cargo.toml` (5 repos)** — add matching root `LICENSE` files:
-  - `silk` (`ISC`), `va-pirus` (`ISC`), `console-sum` (`ISC`; note GPLv3 VST3 binaries via `nih-plug`/`vst3-sys`), `multi-fx-rack` (`ISC`; GPLv3 VST3 binaries via `nih-plug`), `chord-voicer` (`GPL-3.0-or-later`).
-- [ ] **C++ / JUCE 8 & 9 repos with unresolved license tier (7 repos)** — choose between **AGPLv3** open-source release or a **commercial JUCE license** and commit root `LICENSE` + `THIRD_PARTY_NOTICES.md`:
-  - `aoi-yume` (JUCE 8.0.14; `JUCE_DISPLAY_SPLASH_SCREEN` left default), `Tube-comp` (JUCE 9.0.2), `EEC` (JUCE 8.0.9), `YinYeng` (JUCE 8), `EEVE1073-private` (JUCE 9.0.1), `EONisya-private` (JUCE 8.0.14), `Wavetable-private` (JUCE 8.0.14 + vendored `third_party/eon_dsp` headers also lack a license file per `PROVENANCE.md`).
-- [ ] **C++ / iPlug2 repo without root `LICENSE` (1 repo)**:
-  - `ii76` — finalize and add root `LICENSE` alongside existing `THIRD_PARTY_NOTICES.md`.
-
-### 1.2 Unaligned workspace license (`ai-mastering`)
-- [ ] **`ai-mastering` (`Neural Master` / `Neural Track`)**: Root `LICENSE`, `neural_master`, `link/`, and `track/` declare **ISC**, while `dsp/` (`neural_master_dsp`) and `tools/train/` declare **`GPL-3.0-or-later`**. Align all crate licenses (or document intentional GPL-3.0-or-later binary terms consistently).
+> **Excluded from the public catalog (owner decision):** `EONisya-private` and `EEVE1073-private`. They are not counted or tracked below.
 
 ---
 
-## 2. Trademark & Host-Facing Naming Review (High Priority)
+## 1. Licensing & Third-Party Compliance
 
-Review hardware/product names appearing in host-visible plug-in names, UI strings, source paths, and docs before public distribution:
+The owner chose a free open-source rollout. Assigned licenses:
 
-- [ ] **`Mini-EEF`** — currently registers in DAW hosts as **`EEF-JP8000`**. Decide whether to rename host-facing product name to `Mini-EEF` (note: check existing session/preset ID compatibility first).
-- [ ] **`EONisya-private`** — registers in hosts as **`EON MOTIF6`** and references **`AWM2`** in `Source/UI/PerformPage.h`. Rename host display name and replace placeholder workstation brand strings before going public.
-- [ ] **`va-pirus`** — review **`VA Pirus`** naming proximity to trademarked virtual-analog hardware synths.
-- [ ] **`eon-audio-god`** — screenshot/source paths reference **`neve1073`** and **`avalon737`** (`Docs/neve1073-ui.png`, `Docs/avalon737-ui.png`, and source directories). Keep/strengthen non-affiliation disclaimer or rename internal paths before publicizing.
-- [ ] **`EEVE1073-private`**, **`ii76`**, **`console-sum`**, **`YinYeng`** — review references to third-party hardware/plugin names (`Neve`, `UAD`, `bx`, `1176`, `1073`) in docs and plans (e.g., `ii76/docs/UAD-1176-SOUND-QUALITY-PLAN.md`, `console-sum/docs/validation/2026-11-11-bx-reference/`).
+| License | Repositories |
+| --- | --- |
+| `AGPL-3.0` | `Fullteq`, `aoi-yume`, `Tube-comp`, `EEC`, `YinYeng`, `seoul-dsp` |
+| `ISC` | `silk`, `va-pirus`, `neural-track` |
+| `ISC (VST3: GPL-3.0)` | `la-spectrum`, `console-sum`, `multi-fx-rack` |
+| `GPL-3.0-or-later` | `chord-voicer`, `seedspace` |
+| `GPL-3.0 (JUCE AGPLv3)` | `eon-audio-god`, `Mini-EEF` |
+| `MIT` | `eon-eq`, `ii76`, and this catalog (`eon-audio-plugins`) |
+
+- [x] All 18 repositories have a root `LICENSE` matching this table in their latest revision. `seoul-dsp` also has `third_party/eon_dsp/LICENSE` (MIT), and all 6 `neural-track` workspace crates are unified under `ISC`.
+- [ ] **Two default branches do not carry it yet** (checked 2026-12-27):
+  - `YinYeng`: the latest changes are on `dsp/upgrade`. `main` has one separate `eon-platform` bump (`9fa3bbd`), so the owner needs to merge.
+  - `Tube-comp`: published `main` is missing the latest 5 local commits, which add the `LICENSE`, and has 1 commit the local branch lacks. Reconcile and push.
 
 ---
 
-## 3. Personal Paths, Emails & Commit History Hygiene (Medium Priority)
+## 2. Product & Hardware Naming (Decided — Not a Blocker)
 
-Absolute local home paths (`/Users/<user>/...`) appear in tracked docs, test logs, and planning artifacts across **9 repositories** (observed via `git grep`):
+- [x] The owner decided to **keep existing product and hardware names as-is** across all 18 repositories, including `Mini-EEF` (host name `EEF-JP8000`), `va-pirus`, `eon-audio-god`, `ii76`, `console-sum`, and `YinYeng`. No name review is pending.
+- [x] Repository/product renames chosen separately by the owner: `Wavetable-private` → `seoul-dsp` (`SEOUL DSP`), and `ai-mastering` → `neural-track` (`Neural Master` → `Neural Track`; companion `Neural Track` → `Neural Track Send`).
 
-| Repository | Tracked files containing `/Users/<user>` | Examples |
-| --- | --- | --- |
-| `ii76` | 44 files | `docs/UAD-1176-SOUND-QUALITY-PLAN.md`, `quality/*.json` |
-| `YinYeng` | 30 files | `docs/plans/*.md`, `docs/sound-quality-review/*/REPORT.md` |
-| `Tube-comp` | 19 files | `AGENTS.md`, `CMakeLists.txt`, `docs/evidence/*` |
-| `chord-voicer` | 4 files | `data/labels/*.tsv` |
-| `EEVE1073-private` | 3 files | `HANDOFF.md`, `docs/EE1073-RESEARCH.md`, `docs/evidence/*` |
-| `Wavetable-private` | 3 files | `docs/quality/a0-a1-acceptance.md`, `docs/superpowers/plans/*` |
-| `console-sum` | 2 files | `CONTRACT.md`, `docs/2026-11-17-ui-reference-research-and-plan.md` |
-| `EEC` | 2 files | `docs/evidence/pluginval-EEC.log`, `docs/evidence/pluginval-EEC_Bus.log` |
-| `va-pirus` | 1 file | `docs/research-dsp-gui-2026-11-24.agent.json` |
+---
 
-- [ ] Scrub `/Users/<user>` (and audit personal email addresses in commit history/docs) before making private repos public or cutting public releases.
-- [ ] For `Tube-comp/CMakeLists.txt`, verify no hardcoded local path breaks clean clones without `-DJUCE_DIR=`.
+## 3. Personal Paths, Emails & Commit History Hygiene
+
+- [x] The latest revision of all 18 repositories has **0 tracked files containing absolute macOS home paths** and **0 tracked `.workbuddy-ai` files**.
+- [x] `Tube-comp/CMakeLists.txt` is portable: it reads `$ENV{JUCE_DIR}` instead of a hardcoded local path.
+- [ ] The published `main` branches of `YinYeng` and `Tube-comp` still contain the old paths until the merge/push in section 1 is done.
+- [ ] Older commit history still retains past paths unless it is rewritten or squashed later.
+- [ ] Audit personal email addresses in commit history.
 
 ---
 
 ## 4. Functional, Validation & Release Blockers
 
-### 4.1 Failing automated tests / WIP plugins
-- [ ] **`Wavetable-private` (`SEOUL DSP`)**: `ctest` fails 1 of 19 tests — **`InitPatch`** measures **−45.9 LUFS** against its **−18 ± 1 LUFS** target. Fix gain staging or test fixture before release.
-- [ ] **`ai-mastering` (`Neural Master` / `Neural Track`)**: Early WIP (0.1.0); **`Neural Track`** has **2 `clap-validator` failures** (32 passed, 2 failed, 10 skipped), and neither plugin has been tested in a DAW or listening session yet.
-- [ ] **`EONisya-private` (`EON MOTIF6`)**: Prototype only — LCD text, on-screen keyboard, Song/Pattern tabs, filter-type buttons, element/track grid, and mute/solo are non-functional layout placeholders; MIDI notes are block-quantized.
+### 4.1 Automated tests
+- [x] **`seoul-dsp` (`SEOUL DSP`)**: clean Universal 2 Release build; **19/19 CTest pass** (`InitPatch` **−17.9 LUFS** against the −18 ± 1 target, `FactoryPreset` 12/12). Per-channel Mod Wheel (CC1), Polyphonic/Channel Aftertouch, CC121 Reset All Controllers, and learned-CC1 suppression are covered. `pluginval` strictness 10 passes on VST3 and AU, `auval -v aumu Hwbl Eona` succeeds, and `CpuBench` 16-voice dense runs at 2.85x realtime.
+- [x] **`neural-track` (`Neural Track` / `Neural Track Send`)**: **148 workspace tests pass** (0 failed, 2 ignored); `cargo clippy --workspace --all-targets -- -D warnings` reports 0 warnings. `pluginval` strictness 10 passes on both VST3 plugins, and `clap-validator` passes on both CLAP plugins (34 passed, 0 failed each). The 2 earlier `Neural Track Send` failures are fixed; it now has `Role` and `Send` parameters with instant slot release/re-claim. Still early WIP (0.1.0).
 
 ### 4.2 Pending format validation & DAW verification
-- [ ] **`auval` not yet run on latest revision**: `aoi-yume` (cached AU conflict), `EEC`, `EEVE1073-private`, `EONisya-private`, `Wavetable-private`.
+- [ ] **`auval` not yet run on latest revision**: `aoi-yume` (cached AU conflict), `EEC`.
 - [ ] **Live DAW host & listening tests pending on current revision**: Nearly all repos (except `Fullteq` on Ableton Live 12.4.6 and older revisions of `va-pirus`).
 - [ ] **macOS Developer ID Signing & Notarization**: All macOS plugin bundles and installers across the suite are currently **ad-hoc signed (`codesign --sign -`) and unnotarized**, so Gatekeeper will block downloads on other Macs until an Apple Developer ID signing/notarization pipeline is configured.
+
+### 4.3 Install guides
+- [x] macOS and Windows VST3/AU/CLAP install notes are in place: [`docs/INSTALL-PLUGINS.txt`](docs/INSTALL-PLUGINS.txt), packaged by [`scripts/pack-plugin-zip.sh`](scripts/pack-plugin-zip.sh), plus guides in `Fullteq`, `Tube-comp`, and `aoi-yume`.
 
 ---
 
 ## 5. Per-Repository Readiness Matrix
 
-| Repository | Visibility | Root `LICENSE` | Blocking Items Before Public / Release |
+| Repository | Visibility | License | Remaining Items |
 | --- | --- | --- | --- |
-| `la-spectrum` | Public | Yes (ISC / VST3 GPLv3) | Signing/notarization for binaries; DAW check |
-| `eon-eq` | Public | Yes (MIT) | Signing/notarization for app + HAL driver |
-| `Fullteq` | Public | Yes (AGPL-3.0) | Signing/notarization; multi-DAW verification |
-| `seedspace` | Public | Yes (GPL-3.0-or-later) | Signing/notarization; DAW check |
-| `eon-audio-god` | Public | Yes (GPL-3.0 / JUCE AGPLv3) | Review `neve1073`/`avalon737` paths; DAW check |
-| `Mini-EEF` | Public | Yes (GPL-3.0 / JUCE AGPLv3) | Review host name `EEF-JP8000`; DAW check |
-| `ai-mastering` | Public | Yes (Unaligned) | Align ISC vs GPL-3.0 crates; fix 2 `Neural Track` CLAP fails; WIP |
-| `silk` | Public | **No** (`Cargo.toml`: ISC) | Add root `LICENSE`; DAW check |
-| `va-pirus` | Public | **No** (`Cargo.toml`: ISC) | Add root `LICENSE`; review `VA Pirus` name; scrub 1 path |
-| `chord-voicer` | Public | **No** (`Cargo.toml`: GPLv3+) | Add root `LICENSE`; scrub 4 label TSV paths; DAW check |
-| `console-sum` | Public | **No** (`Cargo.toml`: ISC) | Add root `LICENSE`; scrub 2 paths; re-verify M4L + DAW |
-| `multi-fx-rack` | Public | **No** (`Cargo.toml`: ISC) | Add root `LICENSE`; DAW check |
-| `aoi-yume` | Public | **No** (JUCE 8 TBD) | Choose JUCE license + add `LICENSE`; run `auval` on installed build |
-| `ii76` | Public | **No** (iPlug2 TBD) | Add root `LICENSE`; scrub 44 path refs; review `UAD` doc naming |
-| `Tube-comp` | Public | **No** (JUCE 9 TBD) | Choose JUCE license + add `LICENSE`; scrub 19 path refs (incl. `CMakeLists.txt`) |
-| `EEC` | Public | **No** (JUCE 8 TBD) | Choose JUCE license + add `LICENSE`; scrub 2 log paths; run `auval` |
-| `YinYeng` | Public | **No** (JUCE 8 TBD) | Choose JUCE license + add `LICENSE`; scrub 30 path refs |
-| `EEVE1073-private` | Private Prep | **No** (JUCE 9 TBD) | Choose JUCE license + add `LICENSE`; scrub 3 paths; run `auval` |
-| `EONisya-private` | Private Prep | **No** (JUCE 8 TBD) | Choose JUCE license + add `LICENSE`; rename `EON MOTIF6`/`AWM2`; prototype UI |
-| `Wavetable-private` | Private Prep | **No** (JUCE 8 + `eon_dsp` TBD) | Choose license + `eon_dsp` license; fix `InitPatch` CTest failure; scrub 3 paths |
+| [`la-spectrum`](https://github.com/EEF-SOWA/la-spectrum) | Public | ISC (VST3: GPL-3.0) | Signing/notarization for binaries; DAW check |
+| [`eon-eq`](https://github.com/EEF-SOWA/eon-eq) | Public | MIT | Signing/notarization for app + HAL driver |
+| [`Fullteq`](https://github.com/EEF-SOWA/Fullteq) | Public | AGPL-3.0 | Signing/notarization; multi-DAW verification |
+| [`seedspace`](https://github.com/EEF-SOWA/seedspace) | Public | GPL-3.0-or-later | Signing/notarization; DAW check |
+| [`eon-audio-god`](https://github.com/EEF-SOWA/eon-audio-god) | Public | GPL-3.0 (JUCE AGPLv3) | DAW check |
+| [`Mini-EEF`](https://github.com/EEF-SOWA/Mini-EEF) | Public | GPL-3.0 (JUCE AGPLv3) | DAW check |
+| [`neural-track`](https://github.com/EEF-SOWA/neural-track) | Public | ISC | DAW + listening tests; WIP |
+| [`silk`](https://github.com/EEF-SOWA/silk) | Public | ISC | DAW check |
+| [`va-pirus`](https://github.com/EEF-SOWA/va-pirus) | Public | ISC | DAW check |
+| [`chord-voicer`](https://github.com/EEF-SOWA/chord-voicer) | Public | GPL-3.0-or-later | DAW check |
+| [`console-sum`](https://github.com/EEF-SOWA/console-sum) | Public | ISC (VST3: GPL-3.0) | Re-verify M4L + DAW |
+| [`multi-fx-rack`](https://github.com/EEF-SOWA/multi-fx-rack) | Public | ISC (VST3: GPL-3.0) | DAW check |
+| [`aoi-yume`](https://github.com/EEF-SOWA/aoi-yume) | Public | AGPL-3.0 | Run `auval` on installed build |
+| [`ii76`](https://github.com/EEF-SOWA/ii76) | Public | MIT | DAW check |
+| [`Tube-comp`](https://github.com/EEF-SOWA/Tube-comp) | Public | AGPL-3.0 | Reconcile and push `main` (`LICENSE`, path scrub); DAW check |
+| [`EEC`](https://github.com/EEF-SOWA/EEC) | Public | AGPL-3.0 | Run `auval`; DAW check |
+| [`YinYeng`](https://github.com/EEF-SOWA/YinYeng) | Public | AGPL-3.0 | Merge `dsp/upgrade` into `main`; DAW check |
+| [`seoul-dsp`](https://github.com/EEF-SOWA/seoul-dsp) | Public | AGPL-3.0 | DAW listening; signing/notarization |
