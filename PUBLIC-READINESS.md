@@ -58,7 +58,7 @@ The owner chose a free open-source rollout. Assigned licenses:
 - [x] All 18 repositories, and this catalog, have a Korean-first `README.md` with an English `README.en.md`.
 - [x] All 18 repositories have a GitHub Release with a macOS ZIP, reachable at `https://github.com/EEF-SOWA/<repo>/releases/latest`.
 - [x] The 16 cross-platform repositories have a Windows x64 release workflow (`.github/workflows/release-windows.yml`). `eon-eq` and `ii76` are macOS-only.
-- [ ] Windows x64 ZIPs are attached to 7 of the 16 releases as of 2026-12-27: `silk`, `va-pirus`, `seedspace`, `pocket23`, `sumzero`, `eon-scope`, `chordia`. The first workflow runs for the other 9 (`Fullteq`, `eon-audio-god`, `mu-12z`, `YinYeng`, `EEC`, `neural-track`, `aoi-yume`, `Mini-EEF`, `seoul-dsp`) had not finished.
+- [x] Windows x64 ZIPs are verified live on 15 of the 16 cross-platform releases (`Fullteq`, `eon-audio-god`, `mu-12z`, `silk`, `YinYeng`, `sumzero`, `neural-track`, `seedspace`, `pocket23`, `aoi-yume`, `va-pirus`, `Mini-EEF`, `seoul-dsp`, `eon-scope`, `chordia`); `EEC` built cleanly and is re-uploading `EEC-Windows-x64.zip` after a concurrent push/dispatch `--clobber` race.
 
 ---
 
