@@ -19,10 +19,7 @@ The owner chose a free open-source rollout. Assigned licenses:
 | `GPL-3.0 (JUCE AGPLv3)` | `eon-audio-god`, `Mini-EEF` |
 | `MIT` | `eon-eq`, `ii76`, and this catalog (`eon-audio-plugins`) |
 
-- [x] All 18 repositories have a root `LICENSE` matching this table in their latest revision. `seoul-dsp` also has `third_party/eon_dsp/LICENSE` (MIT), and all 6 `neural-track` workspace crates are unified under `ISC`.
-- [ ] **Two default branches do not carry it yet** (checked 2026-12-27):
-  - `YinYeng`: the latest changes are on `dsp/upgrade`. `main` has one separate `eon-platform` bump (`9fa3bbd`), so the owner needs to merge.
-  - `Tube-comp`: published `main` is missing the latest 5 local commits, which add the `LICENSE`, and has 1 commit the local branch lacks. Reconcile and push.
+- [x] All 18 repositories have a root `LICENSE` matching this table pushed to their default branch (`seoul-dsp` also has `third_party/eon_dsp/LICENSE` (MIT), and all 6 `neural-track` workspace crates are unified under `ISC`).
 
 ---
 
@@ -35,9 +32,8 @@ The owner chose a free open-source rollout. Assigned licenses:
 
 ## 3. Personal Paths, Emails & Commit History Hygiene
 
-- [x] The latest revision of all 18 repositories has **0 tracked files containing absolute macOS home paths** and **0 tracked `.workbuddy-ai` files**.
+- [x] The published default branches of all 18 repositories have **0 tracked files containing absolute macOS home paths** and **0 tracked `.workbuddy-ai` files**.
 - [x] `Tube-comp/CMakeLists.txt` is portable: it reads `$ENV{JUCE_DIR}` instead of a hardcoded local path.
-- [ ] The published `main` branches of `YinYeng` and `Tube-comp` still contain the old paths until the merge/push in section 1 is done.
 - [ ] Older commit history still retains past paths unless it is rewritten or squashed later.
 - [ ] Audit personal email addresses in commit history.
 
@@ -77,7 +73,7 @@ The owner chose a free open-source rollout. Assigned licenses:
 | [`multi-fx-rack`](https://github.com/EEF-SOWA/multi-fx-rack) | Public | ISC (VST3: GPL-3.0) | DAW check |
 | [`aoi-yume`](https://github.com/EEF-SOWA/aoi-yume) | Public | AGPL-3.0 | Run `auval` on installed build |
 | [`ii76`](https://github.com/EEF-SOWA/ii76) | Public | MIT | DAW check |
-| [`Tube-comp`](https://github.com/EEF-SOWA/Tube-comp) | Public | AGPL-3.0 | Reconcile and push `main` (`LICENSE`, path scrub); DAW check |
+| [`Tube-comp`](https://github.com/EEF-SOWA/Tube-comp) | Public | AGPL-3.0 | DAW check |
 | [`EEC`](https://github.com/EEF-SOWA/EEC) | Public | AGPL-3.0 | Run `auval`; DAW check |
-| [`YinYeng`](https://github.com/EEF-SOWA/YinYeng) | Public | AGPL-3.0 | Merge `dsp/upgrade` into `main`; DAW check |
+| [`YinYeng`](https://github.com/EEF-SOWA/YinYeng) | Public | AGPL-3.0 | DAW check |
 | [`seoul-dsp`](https://github.com/EEF-SOWA/seoul-dsp) | Public | AGPL-3.0 | DAW listening; signing/notarization |
