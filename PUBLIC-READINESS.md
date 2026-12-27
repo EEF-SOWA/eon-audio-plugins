@@ -12,10 +12,10 @@ The owner chose a free open-source rollout. Assigned licenses:
 
 | License | Repositories |
 | --- | --- |
-| `AGPL-3.0` | `Fullteq`, `aoi-yume`, `Tube-comp`, `EEC`, `YinYeng`, `seoul-dsp` |
+| `AGPL-3.0` | `Fullteq`, `aoi-yume`, `mu-12z`, `EEC`, `YinYeng`, `seoul-dsp` |
 | `ISC` | `silk`, `va-pirus`, `neural-track` |
-| `ISC (VST3: GPL-3.0)` | `la-spectrum`, `console-sum`, `multi-fx-rack` |
-| `GPL-3.0-or-later` | `chord-voicer`, `seedspace` |
+| `ISC (VST3: GPL-3.0)` | `eon-scope`, `sumzero`, `pocket23` |
+| `GPL-3.0-or-later` | `chordia`, `seedspace` |
 | `GPL-3.0 (JUCE AGPLv3)` | `eon-audio-god`, `Mini-EEF` |
 | `MIT` | `eon-eq`, `ii76`, and this catalog (`eon-audio-plugins`) |
 
@@ -25,7 +25,8 @@ The owner chose a free open-source rollout. Assigned licenses:
 
 ## 2. Product & Hardware Naming (Decided — Not a Blocker)
 
-- [x] The owner decided to **keep existing product and hardware names as-is** across all 18 repositories, including `Mini-EEF` (host name `EEF-JP8000`), `va-pirus`, `eon-audio-god`, `ii76`, `console-sum`, and `YinYeng`. No name review is pending.
+- [x] Five products and their repositories were rebranded: `multi-fx-rack` → `pocket23` (`Pocket23`), `console-sum` → `sumzero` (`SUMZERO`), `chord-voicer` → `chordia` (`CHORDIA`), `Tube-comp` → `mu-12z` (`MU-12Z`), and `la-spectrum` → `eon-scope` (`EON SCOPE`).
+- [x] The owner decided to **keep the other product and hardware names as-is**, including `Mini-EEF` (host name `EEF-JP8000`), `va-pirus`, `eon-audio-god`, `ii76`, and `YinYeng`. No name review is pending.
 - [x] Repository/product renames chosen separately by the owner: `Wavetable-private` → `seoul-dsp` (`SEOUL DSP`), and `ai-mastering` → `neural-track` (`Neural Master` → `Neural Track`; companion `Neural Track` → `Neural Track Send`).
 
 ---
@@ -33,7 +34,7 @@ The owner chose a free open-source rollout. Assigned licenses:
 ## 3. Personal Paths, Emails & Commit History Hygiene
 
 - [x] The published default branches of all 18 repositories have **0 tracked files containing absolute macOS home paths** and **0 tracked `.workbuddy-ai` files**.
-- [x] `Tube-comp/CMakeLists.txt` is portable: it reads `$ENV{JUCE_DIR}` instead of a hardcoded local path.
+- [x] `mu-12z/CMakeLists.txt` is portable: it reads `$ENV{JUCE_DIR}` instead of a hardcoded local path.
 - [ ] Older commit history still retains past paths unless it is rewritten or squashed later.
 - [ ] Audit personal email addresses in commit history.
 
@@ -51,7 +52,13 @@ The owner chose a free open-source rollout. Assigned licenses:
 - [ ] **macOS Developer ID Signing & Notarization**: All macOS plugin bundles and installers across the suite are currently **ad-hoc signed (`codesign --sign -`) and unnotarized**, so Gatekeeper will block downloads on other Macs until an Apple Developer ID signing/notarization pipeline is configured.
 
 ### 4.3 Install guides
-- [x] macOS and Windows VST3/AU/CLAP install notes are in place: [`docs/INSTALL-PLUGINS.txt`](docs/INSTALL-PLUGINS.txt), packaged by [`scripts/pack-plugin-zip.sh`](scripts/pack-plugin-zip.sh), plus guides in `Fullteq`, `Tube-comp`, and `aoi-yume`.
+- [x] macOS and Windows VST3/AU/CLAP install notes are in place: [`docs/INSTALL-PLUGINS.txt`](docs/INSTALL-PLUGINS.txt), packaged by [`scripts/pack-plugin-zip.sh`](scripts/pack-plugin-zip.sh), plus guides in `Fullteq`, `mu-12z`, and `aoi-yume`.
+
+### 4.4 READMEs & downloads
+- [x] All 18 repositories, and this catalog, have a Korean-first `README.md` with an English `README.en.md`.
+- [x] All 18 repositories have a GitHub Release with a macOS ZIP, reachable at `https://github.com/EEF-SOWA/<repo>/releases/latest`.
+- [x] The 16 cross-platform repositories have a Windows x64 release workflow (`.github/workflows/release-windows.yml`). `eon-eq` and `ii76` are macOS-only.
+- [ ] Windows x64 ZIPs are attached to 7 of the 16 releases as of 2026-12-27: `silk`, `va-pirus`, `seedspace`, `pocket23`, `sumzero`, `eon-scope`, `chordia`. The first workflow runs for the other 9 (`Fullteq`, `eon-audio-god`, `mu-12z`, `YinYeng`, `EEC`, `neural-track`, `aoi-yume`, `Mini-EEF`, `seoul-dsp`) had not finished.
 
 ---
 
@@ -59,7 +66,7 @@ The owner chose a free open-source rollout. Assigned licenses:
 
 | Repository | Visibility | License | Remaining Items |
 | --- | --- | --- | --- |
-| [`la-spectrum`](https://github.com/EEF-SOWA/la-spectrum) | Public | ISC (VST3: GPL-3.0) | Signing/notarization for binaries; DAW check |
+| [`eon-scope`](https://github.com/EEF-SOWA/eon-scope) | Public | ISC (VST3: GPL-3.0) | Signing/notarization for binaries; DAW check |
 | [`eon-eq`](https://github.com/EEF-SOWA/eon-eq) | Public | MIT | Signing/notarization for app + HAL driver |
 | [`Fullteq`](https://github.com/EEF-SOWA/Fullteq) | Public | AGPL-3.0 | Signing/notarization; multi-DAW verification |
 | [`seedspace`](https://github.com/EEF-SOWA/seedspace) | Public | GPL-3.0-or-later | Signing/notarization; DAW check |
@@ -68,12 +75,12 @@ The owner chose a free open-source rollout. Assigned licenses:
 | [`neural-track`](https://github.com/EEF-SOWA/neural-track) | Public | ISC | DAW + listening tests; WIP |
 | [`silk`](https://github.com/EEF-SOWA/silk) | Public | ISC | DAW check |
 | [`va-pirus`](https://github.com/EEF-SOWA/va-pirus) | Public | ISC | DAW check |
-| [`chord-voicer`](https://github.com/EEF-SOWA/chord-voicer) | Public | GPL-3.0-or-later | DAW check |
-| [`console-sum`](https://github.com/EEF-SOWA/console-sum) | Public | ISC (VST3: GPL-3.0) | Re-verify M4L + DAW |
-| [`multi-fx-rack`](https://github.com/EEF-SOWA/multi-fx-rack) | Public | ISC (VST3: GPL-3.0) | DAW check |
+| [`chordia`](https://github.com/EEF-SOWA/chordia) | Public | GPL-3.0-or-later | DAW check |
+| [`sumzero`](https://github.com/EEF-SOWA/sumzero) | Public | ISC (VST3: GPL-3.0) | Re-verify M4L + DAW |
+| [`pocket23`](https://github.com/EEF-SOWA/pocket23) | Public | ISC (VST3: GPL-3.0) | DAW check |
 | [`aoi-yume`](https://github.com/EEF-SOWA/aoi-yume) | Public | AGPL-3.0 | Run `auval` on installed build |
 | [`ii76`](https://github.com/EEF-SOWA/ii76) | Public | MIT | DAW check |
-| [`Tube-comp`](https://github.com/EEF-SOWA/Tube-comp) | Public | AGPL-3.0 | DAW check |
+| [`mu-12z`](https://github.com/EEF-SOWA/mu-12z) | Public | AGPL-3.0 | DAW check |
 | [`EEC`](https://github.com/EEF-SOWA/EEC) | Public | AGPL-3.0 | Run `auval`; DAW check |
 | [`YinYeng`](https://github.com/EEF-SOWA/YinYeng) | Public | AGPL-3.0 | DAW check |
 | [`seoul-dsp`](https://github.com/EEF-SOWA/seoul-dsp) | Public | AGPL-3.0 | DAW listening; signing/notarization |

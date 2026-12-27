@@ -193,26 +193,26 @@
       "validationKo": "오프라인 DSP 테스트 스위트 13/13 통과, pluginval strictness 10(VST3) 및 auval(aufx Ee11 EEFL) 통과, Rust UI 프로토타입 24/24 테스트 통과. 라이브 DAW·블라인드 A/B 대기 중."
     },
     {
-      "id": "tube-comp",
-      "repo": "Tube-comp",
-      "name": "EON-Vari mu DSP",
+      "id": "mu-12z",
+      "repo": "mu-12z",
+      "name": "MU-12Z",
       "category": "Dynamics & Color",
       "formats": ["VST3", "AU", "Standalone"],
       "stack": "C++20 / JUCE 9",
       "license": "AGPL-3.0",
       "visibility": "public",
-      "githubUrl": "https://github.com/EEF-SOWA/Tube-comp",
+      "githubUrl": "https://github.com/EEF-SOWA/mu-12z",
       "screenshots": [
         {
-          "src": "screenshots/tube-comp.png",
-          "labelEn": "EON-Vari mu Faceplate",
-          "labelKo": "EON-Vari mu 페이스플레이트"
+          "src": "screenshots/mu-12z.png",
+          "labelEn": "MU-12Z Faceplate",
+          "labelKo": "MU-12Z 페이스플레이트"
         }
       ],
       "taglineEn": "Variable-mu tube compressor coupling log-domain dynamics with a WDF 12AX7 triode stage and iron transformer.",
       "taglineKo": "로그 도메인 다이내믹스와 WDF 12AX7 3극관 스테이지·출력 트랜스포머를 결합한 베리-뮤 튜브 컴프레서.",
-      "summaryEn": "EON-Vari mu DSP (`Tube-comp`) is a variable-mu vacuum tube compressor built with C++20 and JUCE 9.0.2. It pairs a log-domain feedback/feedforward soft-knee compressor with a Wave Digital Filter (WDF) 12AX7 triode stage whose grid bias tracks per-sample gain reduction, followed by an optional output transformer iron stage and linear-phase FIR oversampling.",
-      "summaryKo": "EON-Vari mu DSP(`Tube-comp`)는 C++20과 JUCE 9.0.2로 제작된 베리-뮤 진공관 컴프레서입니다. 로그 도메인 피드백/피드포워드 소프트 니 컴프레서에 샘플 단위 게인 리덕션을 추종하는 WDF 12AX7 3극관 바이어스 스테이지, 선택형 출력 트랜스포머 아이언 스테이지, 리니어 페이즈 FIR 오버샘플링을 결합했습니다.",
+      "summaryEn": "MU-12Z is a variable-mu vacuum tube compressor built with C++20 and JUCE 9.0.2. It pairs a log-domain feedback/feedforward soft-knee compressor with a Wave Digital Filter (WDF) 12AX7 triode stage whose grid bias tracks per-sample gain reduction, followed by an optional output transformer iron stage and linear-phase FIR oversampling.",
+      "summaryKo": "MU-12Z는 C++20과 JUCE 9.0.2로 제작된 베리-뮤 진공관 컴프레서입니다. 로그 도메인 피드백/피드포워드 소프트 니 컴프레서에 샘플 단위 게인 리덕션을 추종하는 WDF 12AX7 3극관 바이어스 스테이지, 선택형 출력 트랜스포머 아이언 스테이지, 리니어 페이즈 FIR 오버샘플링을 결합했습니다.",
       "highlightsEn": [
         "Wave Digital Filter (WDF) 12AX7 triode stage with per-sample grid-bias coupling to gain reduction",
         "Log-domain soft-knee dynamics supporting both feedback and feedforward topologies",
@@ -301,31 +301,31 @@
       "validationKo": "CTest 16/16(에디터 레이아웃 계약 포함), pluginval strictness 10(VST3/AU), auval 통과(arm64 Release). DAW 청음 테스트 미포함."
     },
     {
-      "id": "console-sum",
-      "repo": "console-sum",
-      "name": "Console Sum",
+      "id": "sumzero",
+      "repo": "sumzero",
+      "name": "SUMZERO",
       "category": "Console & Mastering",
       "formats": ["VST3", "Standalone", "M4L"],
       "stack": "Rust / nih-plug + egui",
       "license": "ISC (VST3: GPL-3.0)",
       "visibility": "public",
-      "githubUrl": "https://github.com/EEF-SOWA/console-sum",
+      "githubUrl": "https://github.com/EEF-SOWA/sumzero",
       "screenshots": [
         {
-          "src": "screenshots/console-sum-channel.png",
+          "src": "screenshots/sumzero-channel.png",
           "labelEn": "Channel Mode",
           "labelKo": "채널 모드"
         },
         {
-          "src": "screenshots/console-sum-bus.png",
+          "src": "screenshots/sumzero-bus.png",
           "labelEn": "Bus Mode",
           "labelKo": "버스 모드"
         }
       ],
       "taglineEn": "Paired Channel/Bus console summing plugin where a single track nulls mathematically and character emerges from multi-track summing.",
       "taglineKo": "단일 트랙은 수학적으로 완전 상쇄되고 여러 트랙이 버스에 합쳐질 때만 아날로그 상호작용이 생기는 채널/버스 서밍 플러그인.",
-      "summaryEn": "Console Sum is a Rust-based analog console summing processor with paired Channel encoder and Bus decoder modes. Because the encoder and decoder form an exact mathematical inverse, a solo track cancels to zero color while multiple summed tracks interact across six console models with configurable drive, bleed, and load.",
-      "summaryKo": "Console Sum은 채널 인코더와 버스 디코더가 정확한 수학적 역함수 쌍을 이루는 Rust 기반 콘솔 서밍 플러그인입니다. 단일 트랙에서는 착색이 상쇄되고, 여러 트랙이 버스에 모일 때만 6가지 콘솔 모델·드라이브·블리드·로드에 따른 아날로그 상호변조 특성이 나타납니다.",
+      "summaryEn": "SUMZERO is a Rust-based analog console summing processor with paired Channel encoder and Bus decoder modes. Because the encoder and decoder form an exact mathematical inverse, a solo track cancels to zero color while multiple summed tracks interact across six console models with configurable drive, bleed, and load.",
+      "summaryKo": "SUMZERO는 채널 인코더와 버스 디코더가 정확한 수학적 역함수 쌍을 이루는 Rust 기반 콘솔 서밍 플러그인입니다. 단일 트랙에서는 착색이 상쇄되고, 여러 트랙이 버스에 모일 때만 6가지 콘솔 모델·드라이브·블리드·로드에 따른 아날로그 상호변조 특성이 나타납니다.",
       "highlightsEn": [
         "Exact mathematical Channel-encode / Bus-decode inverse guarantees single-track null",
         "Six console character models with Drive, Summing, Channels, Output, Bleed, and Load controls",
@@ -455,26 +455,26 @@
       "validationKo": "워크스페이스 DSP·에디터 테스트 60개 통과(macOS/Linux), clippy 클린, VST3/CLAP/Standalone 릴리스 빌드 확인. 미공증 arm64 인스톨러."
     },
     {
-      "id": "multi-fx-rack",
-      "repo": "multi-fx-rack",
-      "name": "Multi FX Rack",
+      "id": "pocket23",
+      "repo": "pocket23",
+      "name": "Pocket23",
       "category": "Spatial & Multi-FX",
       "formats": ["VST3", "CLAP", "Standalone"],
       "stack": "Rust / nih-plug + egui",
       "license": "ISC (VST3: GPL-3.0)",
       "visibility": "public",
-      "githubUrl": "https://github.com/EEF-SOWA/multi-fx-rack",
+      "githubUrl": "https://github.com/EEF-SOWA/pocket23",
       "screenshots": [
         {
-          "src": "screenshots/multi-fx-rack.png",
+          "src": "screenshots/pocket23.png",
           "labelEn": "23-Slot Console Rack UI",
           "labelKo": "23슬롯 콘솔 랙 UI"
         }
       ],
       "taglineEn": "23-slot stereo serial multi-effect in a handheld-console shell with zero-latency oversampled saturation block.",
       "taglineKo": "핸드헬드 콘솔 쉘에 23개 직렬 이펙트 슬롯과 제로 레이턴시 4× 오버샘플링 블록을 담은 스테레오 멀티 FX.",
-      "summaryEn": "Multi FX Rack is a 23-slot stereo multi-effect plugin written in Rust with nih-plug and egui inside a playful handheld-console faceplate. Every module sits visible on one screen in a fixed serial chain with one-click randomization, while the nonlinear Amp-through-Clipper block runs at 4× minimum-phase polyphase IIR oversampling with ADAA1 and zero reported latency.",
-      "summaryKo": "Multi FX Rack은 핸드헬드 콘솔 외형 안에 23개 스테레오 이펙트 모듈을 한 화면에 배치한 Rust(nih-plug + egui) 멀티 FX입니다. 고정 직렬 체인에서 원하는 모듈을 켜거나 주사위로 즉시 조합할 수 있으며, Amp~Clipper 비선형 구간은 제로 레이턴시 최소위상 4× 폴리페이즈 IIR 오버샘플링과 1차 ADAA로 처리합니다.",
+      "summaryEn": "Pocket23 is a 23-slot stereo multi-effect plugin written in Rust with nih-plug and egui inside a playful handheld-console faceplate. Every module sits visible on one screen in a fixed serial chain with one-click randomization, while the nonlinear Amp-through-Clipper block runs at 4× minimum-phase polyphase IIR oversampling with ADAA1 and zero reported latency.",
+      "summaryKo": "Pocket23은 핸드헬드 콘솔 외형 안에 23개 스테레오 이펙트 모듈을 한 화면에 배치한 Rust(nih-plug + egui) 멀티 FX입니다. 고정 직렬 체인에서 원하는 모듈을 켜거나 주사위로 즉시 조합할 수 있으며, Amp~Clipper 비선형 구간은 제로 레이턴시 최소위상 4× 폴리페이즈 IIR 오버샘플링과 1차 ADAA로 처리합니다.",
       "highlightsEn": [
         "23 stereo effect slots on one single-screen handheld-console faceplate in a fixed serial chain",
         "Instant dice randomization for experimental sound-design chains",
@@ -637,26 +637,26 @@
       "validationKo": "Universal 2 클린 릴리스 빌드 및 CTest 19/19 통과(`InitPatch` -17.9 LUFS, 기준 -18 ±1, 팩토리 프리셋 12종 모두 통과). pluginval 1.0.4 strictness 10은 VST3·AU 모두 통과, auval(aumu Hwbl Eona) 통과. CpuBench 16보이스 dense 2.85배 실시간. DAW 세션 청음과 Apple 공증은 대기 중."
     },
     {
-      "id": "la-spectrum",
-      "repo": "la-spectrum",
-      "name": "LA Spectrum",
+      "id": "eon-scope",
+      "repo": "eon-scope",
+      "name": "EON SCOPE",
       "category": "Utility & MIDI",
       "formats": ["VST3"],
       "stack": "Rust / nih-plug + egui",
       "license": "ISC (VST3: GPL-3.0)",
       "visibility": "public",
-      "githubUrl": "https://github.com/EEF-SOWA/la-spectrum",
+      "githubUrl": "https://github.com/EEF-SOWA/eon-scope",
       "screenshots": [
         {
-          "src": "screenshots/la-spectrum.png",
+          "src": "screenshots/eon-scope.png",
           "labelEn": "24-Band Analyzer & Meters",
           "labelKo": "24밴드 애널라이저 & 미터"
         }
       ],
       "taglineEn": "Zero-latency pass-through 24-band spectrum, short-term LUFS, true-peak, and correlation analyzer with local UDP telemetry.",
       "taglineKo": "24밴드 스펙트럼·단기 LUFS·트루 피크·스테레오 상관도를 표시하고 로컬 UDP로 텔레메트리를 송신하는 제로 레이턴시 애널라이저.",
-      "summaryEn": "LA Spectrum is a zero-latency pass-through VST3 analyzer written in Rust with nih-plug and egui. It displays a 24-band log-spaced spectrum (40 Hz–16 kHz) with 1.5 s peak hold, short-term K-weighted LUFS, 4× interpolated true peak with click-to-clear CLIP latch, and stereo correlation—while streaming 29-field ASCII UDP packets (`127.0.0.1:47123`, 10×/s) from a lock-free background thread.",
-      "summaryKo": "LA Spectrum은 Rust(nih-plug + egui)로 작성된 제로 레이턴시 패스스루 VST3 애널라이저입니다. 40 Hz~16 kHz 로그 간격 24밴드 스펙트럼(1.5초 피크 홀드), K-가중 단기 LUFS, 4× 보간 트루 피크(CLIP 래치), 스테레오 상관도를 표시하며 락-프리 백그라운드 스레드로 로컬 UDP(`127.0.0.1:47123`, 초당 10회) 텔레메트리를 전송합니다.",
+      "summaryEn": "EON SCOPE is a zero-latency pass-through VST3 analyzer written in Rust with nih-plug and egui. It displays a 24-band log-spaced spectrum (40 Hz–16 kHz) with 1.5 s peak hold, short-term K-weighted LUFS, 4× interpolated true peak with click-to-clear CLIP latch, and stereo correlation—while streaming 29-field ASCII UDP packets (`127.0.0.1:47123`, 10×/s) from a lock-free background thread.",
+      "summaryKo": "EON SCOPE는 Rust(nih-plug + egui)로 작성된 제로 레이턴시 패스스루 VST3 애널라이저입니다. 40 Hz~16 kHz 로그 간격 24밴드 스펙트럼(1.5초 피크 홀드), K-가중 단기 LUFS, 4× 보간 트루 피크(CLIP 래치), 스테레오 상관도를 표시하며 락-프리 백그라운드 스레드로 로컬 UDP(`127.0.0.1:47123`, 초당 10회) 텔레메트리를 전송합니다.",
       "highlightsEn": [
         "Lock-free, allocation-free pass-through audio callback adding zero latency",
         "24 log-spaced spectrum bands (40 Hz–16 kHz) with 1.5 s peak-hold markers on a −72 to 0 dB grid",
@@ -673,26 +673,26 @@
       "validationKo": "0.1.0 기준 `cargo test`(에디터 스크린샷 비교 포함), `cargo clippy --all-targets`, `pluginval --strictness-level 10` 통과(macOS 15 Apple Silicon)."
     },
     {
-      "id": "chord-voicer",
-      "repo": "chord-voicer",
-      "name": "Chord Voicer",
+      "id": "chordia",
+      "repo": "chordia",
+      "name": "CHORDIA",
       "category": "Utility & MIDI",
       "formats": ["VST3", "Standalone", "Web"],
       "stack": "Rust / nice-plug + egui",
       "license": "GPL-3.0-or-later",
       "visibility": "public",
-      "githubUrl": "https://github.com/EEF-SOWA/chord-voicer",
+      "githubUrl": "https://github.com/EEF-SOWA/chordia",
       "screenshots": [
         {
-          "src": "screenshots/chord-voicer.png",
+          "src": "screenshots/chordia.png",
           "labelEn": "Chord Chart & Piano Roll",
           "labelKo": "코드 차트 & 피아노 롤"
         }
       ],
       "taglineEn": "Text-to-voicing chord progression generator with smooth voice leading, editable piano roll, and MIDI export.",
       "taglineKo": "코드 차트를 텍스트로 입력하면 부드러운 보이싱 리딩을 생성하고 피아노 롤 편집과 MIDI 내보내기를 지원하는 도구.",
-      "summaryEn": "Chord Voicer is a single Rust workspace that builds a desktop standalone app, a WebAssembly web app, and a VST3 MIDI plugin from one shared engine and egui editor. Type chord charts with tensions, alterations, and slash basses, generate smooth voice-led progressions across six jazz/pop presets, tweak every note in the piano roll, and export MIDI.",
-      "summaryKo": "Chord Voicer는 하나의 Rust 워크스페이스와 egui 에디터로 데스크톱 앱, WebAssembly 웹 앱, VST3 MIDI 플러그인을 동시에 빌드하는 코드 보이싱 도구입니다. 텐션·얼터레이션·슬래시 베이스를 포함한 코드 차트를 입력하면 6가지 재즈/팝 프리셋으로 자연스러운 보이스 리딩을 생성하고 피아노 롤 편집 및 MIDI 내보내기를 수행합니다.",
+      "summaryEn": "CHORDIA is a single Rust workspace that builds a desktop standalone app, a WebAssembly web app, and a VST3 MIDI plugin from one shared engine and egui editor. Type chord charts with tensions, alterations, and slash basses, generate smooth voice-led progressions across six jazz/pop presets, tweak every note in the piano roll, and export MIDI.",
+      "summaryKo": "CHORDIA는 하나의 Rust 워크스페이스와 egui 에디터로 데스크톱 앱, WebAssembly 웹 앱, VST3 MIDI 플러그인을 동시에 빌드하는 코드 보이싱 도구입니다. 텐션·얼터레이션·슬래시 베이스를 포함한 코드 차트를 입력하면 6가지 재즈/팝 프리셋으로 자연스러운 보이스 리딩을 생성하고 피아노 롤 편집 및 MIDI 내보내기를 수행합니다.",
       "highlightsEn": [
         "Text-based chord chart parser supporting tensions, alterations, slash basses, and multi-chord bars",
         "Progression-wide smooth voice leading with 6 presets (Jazz rootless/shell/drop 2, Pop close/spread/open triad)",
