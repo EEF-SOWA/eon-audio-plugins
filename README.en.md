@@ -2,7 +2,7 @@
 
 [한국어](README.md) | **English**
 
-Unified catalog of all **19 audio plugins, synthesizers, and utilities** across **18 EON Audio repositories** — built in **Rust** (`nih-plug`, `nice-plug`, `egui`) and **C++20** (`JUCE 8/9`, `iPlug2`).
+Unified catalog of all **20 audio plugins, synthesizers, and utilities** across **19 EON Audio repositories** — built in **Rust** (`nih-plug`, `nice-plug`, `egui`) and **C++20** (`JUCE 8/9`, `iPlug2`).
 
 - **Interactive Web Catalog**: Open [`docs/index.html`](docs/index.html) locally or via GitHub Pages (zero external CDN dependencies, Korean by default with a 한국어 / EN toggle, category/format/stack filters, instant search, and lightbox viewer).
 - **Machine-Readable Schema**: [`docs/catalog.json`](docs/catalog.json)
@@ -171,6 +171,13 @@ Unified catalog of all **19 audio plugins, synthesizers, and utilities** across 
       <sub>Text-to-voicing chord progression generator with smooth voice leading, piano roll &amp; MIDI export · VST3 / Standalone / Web · Rust / nice-plug + egui</sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/EEF-SOWA/ableton-cli"><img src="docs/screenshots/ableton-cli.png" width="420" alt="ableton-cli command list"></a><br>
+      <strong><a href="https://github.com/EEF-SOWA/ableton-cli">ableton-cli</a></strong><br>
+      <sub>Command-line and MCP control for Ableton Live 12, with stable JSON output for scripts and AI agents · CLI · Rust + Python Remote Script</sub>
+    </td>
+  </tr>
 </table>
 
 ---
@@ -198,6 +205,7 @@ Unified catalog of all **19 audio plugins, synthesizers, and utilities** across 
 | [SEOUL DSP](https://github.com/EEF-SOWA/seoul-dsp) | `seoul-dsp` | Synthesizers & Instruments | VST3, AU, Standalone | C++20 / JUCE 8 | AGPL-3.0 | Public | [Download](https://github.com/EEF-SOWA/seoul-dsp/releases/latest) |
 | [EON SCOPE](https://github.com/EEF-SOWA/eon-scope) | `eon-scope` | Utility & MIDI | VST3 | Rust / nih-plug + egui | ISC (VST3: GPL-3.0) | Public | [Download](https://github.com/EEF-SOWA/eon-scope/releases/latest) |
 | [CHORDIA](https://github.com/EEF-SOWA/chordia) | `chordia` | Utility & MIDI | VST3, Standalone, Web | Rust / nice-plug + egui | GPL-3.0-or-later | Public | [Download](https://github.com/EEF-SOWA/chordia/releases/latest) |
+| [ableton-cli](https://github.com/EEF-SOWA/ableton-cli) | `ableton-cli` | Utility & MIDI | CLI | Rust + Python Remote Script | MIT | Public | [Download](https://github.com/EEF-SOWA/ableton-cli/releases/latest) |
 
 ---
 

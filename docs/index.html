@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EON Audio — Plugin Catalog</title>
-  <meta name="description" content="Unified catalog of 19 EON Audio plugins across 18 repositories: EQs, dynamics, console summing, mastering, spatial FX, synthesizers, and MIDI utilities.">
+  <meta name="description" content="Unified catalog of 20 EON Audio plugins and tools across 19 repositories: EQs, dynamics, console summing, mastering, spatial FX, synthesizers, and MIDI utilities.">
   <style>
     :root {
       --bg: #0c0f14;
@@ -1059,7 +1059,7 @@
         <div>
           <h2 class="hero-title" id="heroTitle">Studio DSP &amp; Instrument Suite</h2>
           <p class="hero-desc" id="heroDesc">
-            All 19 audio plugins, synthesizers, and utilities across 18 EON Audio repositories — built in Rust and C++20.
+            All 20 audio plugins, synthesizers, and utilities across 19 EON Audio repositories — built in Rust and C++20.
           </p>
         </div>
 
@@ -1188,9 +1188,9 @@
   <script>
     const CATALOG = {
   "suite": "EON Audio Plugin Catalog",
-  "repositoryCount": 18,
-  "pluginCount": 19,
-  "screenshotCount": 21,
+  "repositoryCount": 19,
+  "pluginCount": 20,
+  "screenshotCount": 22,
   "categories": [
     { "id": "EQ & Tone", "labelEn": "EQ & Tone", "labelKo": "EQ & 톤" },
     { "id": "Dynamics & Color", "labelEn": "Dynamics & Color", "labelKo": "다이내믹스 & 컬러" },
@@ -1895,6 +1895,44 @@
       ],
       "validationEn": "Passes `cargo test --workspace`, `cargo clippy --workspace --all-targets` (macOS arm64), WASM clippy (Linux x86_64), and `pluginval --strictness-level 10` (VST3). Ableton Live playback unverified on current version.",
       "validationKo": "`cargo test --workspace`, `cargo clippy`(macOS arm64 및 Linux WASM), `pluginval --strictness-level 10`(VST3) 통과. 최신 버전 Ableton Live 재생 미확인."
+    },
+    {
+      "id": "ableton-cli",
+      "repo": "ableton-cli",
+      "name": "ableton-cli",
+      "category": "Utility & MIDI",
+      "formats": [
+        "CLI"
+      ],
+      "stack": "Rust + Python Remote Script",
+      "license": "MIT",
+      "visibility": "public",
+      "githubUrl": "https://github.com/EEF-SOWA/ableton-cli",
+      "screenshots": [
+        {
+          "src": "screenshots/ableton-cli.png",
+          "labelEn": "Command Groups (--help)",
+          "labelKo": "명령 그룹 (--help)"
+        }
+      ],
+      "taglineEn": "Command-line and MCP control for Ableton Live 12, with stable JSON output for scripts and AI agents.",
+      "taglineKo": "Ableton Live 12를 터미널과 MCP로 제어하는 CLI. 스크립트와 AI 에이전트용 고정 JSON 출력 지원.",
+      "summaryEn": "ableton-cli controls and inspects Ableton Live from the command line. A Remote Script inside Live receives the commands over a local socket, and every command returns stable JSON output and a fixed exit code. The bundled ableton-cli-mcp server exposes the commands as MCP tools. Requires Ableton Live 12 or later; GUI commands are macOS only.",
+      "summaryKo": "ableton-cli는 터미널에서 Ableton Live를 제어하고 상태를 조회하는 도구입니다. Live 안의 Remote Script가 로컬 소켓으로 명령을 받고, 모든 명령은 고정된 JSON 형식과 종료 코드를 반환합니다. 함께 제공되는 ableton-cli-mcp 서버로 같은 명령을 MCP 도구로 쓸 수 있습니다. Ableton Live 12 이상이 필요하며 GUI 명령은 macOS 전용입니다.",
+      "highlightsEn": [
+        "Commands for tracks, clips, scenes, mixer, devices, browser, and transport",
+        "Bundled stdio MCP server (ableton-cli-mcp) for AI agents",
+        "Offline Live Set (.als) commands: inspect, lint, diff, automation, and tempo",
+        "Safety options: --read-only, --dry-run, --plan, and --require-confirmation"
+      ],
+      "highlightsKo": [
+        "트랙·클립·씬·믹서·디바이스·브라우저·트랜스포트 제어 명령",
+        "AI 에이전트용 stdio MCP 서버(ableton-cli-mcp) 포함",
+        "Live Set(.als) 오프라인 명령: inspect, lint, diff, 오토메이션, 템포",
+        "안전 옵션: --read-only, --dry-run, --plan, --require-confirmation"
+      ],
+      "validationEn": "GitHub CI and Release workflows pass for v0.7.1. Prebuilt binaries: macOS arm64 and Linux x86_64; Intel Mac and Windows need a source build. macOS binaries are unsigned and not notarized.",
+      "validationKo": "v0.7.1 GitHub CI 및 Release 워크플로 통과. 빌드된 바이너리는 macOS arm64와 Linux x86_64용이며, Intel Mac과 Windows는 소스 빌드가 필요합니다. macOS 바이너리는 미서명·미공증 상태입니다."
     }
   ]
 };
@@ -1903,7 +1941,7 @@
       en: {
         brandSub: "Unified Audio Plugin Catalog",
         heroTitle: "Studio DSP & Instrument Suite",
-        heroDesc: "All 19 audio plugins, synthesizers, and utilities across 18 EON Audio repositories — built in Rust and C++20.",
+        heroDesc: "All 20 audio plugins, synthesizers, and utilities across 19 EON Audio repositories — built in Rust and C++20.",
         searchPlaceholder: "Search plugins, DSP, formats... (/)",
         all: "All",
         format: "Format",
@@ -1933,7 +1971,7 @@
       ko: {
         brandSub: "통합 오디오 플러그인 카탈로그",
         heroTitle: "스튜디오 DSP & 인스트루먼트 스위트",
-        heroDesc: "18개 EON Audio 저장소에 걸친 19개 오디오 플러그인·신시사이저·유틸리티 — Rust 및 C++20 기반.",
+        heroDesc: "19개 EON Audio 저장소에 걸친 20개 오디오 플러그인·신시사이저·유틸리티 — Rust 및 C++20 기반.",
         searchPlaceholder: "플러그인, DSP, 포맷 검색... (/)",
         all: "전체",
         format: "포맷",
@@ -1962,7 +2000,7 @@
       }
     };
 
-    const FORMAT_OPTIONS = ["VST3", "AU", "CLAP", "Standalone", "M4L", "Web", "macOS App"];
+    const FORMAT_OPTIONS = ["VST3", "AU", "CLAP", "Standalone", "M4L", "Web", "macOS App", "CLI"];
     const STACK_OPTIONS = [
       { id: "all", labelEn: "All", labelKo: "전체" },
       { id: "rust", labelEn: "Rust", labelKo: "Rust" },

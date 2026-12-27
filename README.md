@@ -2,7 +2,7 @@
 
 **한국어** | [English](README.en.md)
 
-**18개 EON Audio 저장소**에 걸친 **19개 오디오 플러그인·신시사이저·유틸리티** 통합 카탈로그입니다. **Rust**(`nih-plug`, `nice-plug`, `egui`)와 **C++20**(`JUCE 8/9`, `iPlug2`) 기반으로 개발되었습니다.
+**19개 EON Audio 저장소**에 걸친 **20개 오디오 플러그인·신시사이저·유틸리티** 통합 카탈로그입니다. **Rust**(`nih-plug`, `nice-plug`, `egui`)와 **C++20**(`JUCE 8/9`, `iPlug2`) 기반으로 개발되었습니다.
 
 - **인터랙티브 웹 카탈로그**: [`docs/index.html`](docs/index.html) (외부 CDN 의존성 없음, `file://` 및 GitHub Pages 즉시 실행, 한국어 / EN 전환, 카테고리·포맷·스택 필터, 실시간 검색, 라이트박스 상세 보기)
 - **기계 판독용 스키마**: [`docs/catalog.json`](docs/catalog.json)
@@ -171,6 +171,13 @@
       <sub>텍스트 코드 차트 기반 보이스 리딩 생성·피아노 롤 편집·MIDI 내보내기 · VST3 / Standalone / Web · Rust / nice-plug + egui</sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/EEF-SOWA/ableton-cli"><img src="docs/screenshots/ableton-cli.png" width="420" alt="ableton-cli 명령 목록"></a><br>
+      <strong><a href="https://github.com/EEF-SOWA/ableton-cli">ableton-cli</a></strong><br>
+      <sub>Ableton Live 12를 터미널과 MCP로 제어하는 CLI. 스크립트와 AI 에이전트용 고정 JSON 출력 지원 · CLI · Rust + Python Remote Script</sub>
+    </td>
+  </tr>
 </table>
 
 ---
@@ -198,6 +205,7 @@
 | [SEOUL DSP](https://github.com/EEF-SOWA/seoul-dsp) | `seoul-dsp` | 신시사이저 & 악기 | VST3, AU, Standalone | C++20 / JUCE 8 | AGPL-3.0 | 공개 | [다운로드 (Releases)](https://github.com/EEF-SOWA/seoul-dsp/releases/latest) |
 | [EON SCOPE](https://github.com/EEF-SOWA/eon-scope) | `eon-scope` | 유틸리티 & MIDI | VST3 | Rust / nih-plug + egui | ISC (VST3: GPL-3.0) | 공개 | [다운로드 (Releases)](https://github.com/EEF-SOWA/eon-scope/releases/latest) |
 | [CHORDIA](https://github.com/EEF-SOWA/chordia) | `chordia` | 유틸리티 & MIDI | VST3, Standalone, Web | Rust / nice-plug + egui | GPL-3.0-or-later | 공개 | [다운로드 (Releases)](https://github.com/EEF-SOWA/chordia/releases/latest) |
+| [ableton-cli](https://github.com/EEF-SOWA/ableton-cli) | `ableton-cli` | 유틸리티 & MIDI | CLI | Rust + Python Remote Script | MIT | 공개 | [다운로드 (Releases)](https://github.com/EEF-SOWA/ableton-cli/releases/latest) |
 
 ---
 

@@ -3,6 +3,8 @@
 Owner checklist summarizing licensing, naming, privacy/hygiene, and technical items across the 18 EON Audio plugin repositories in the public catalog. All 18 are **public** under [`EEF-SOWA`](https://github.com/EEF-SOWA).
 
 > **Excluded from the public catalog (owner decision):** `EONisya-private` and `EEVE1073-private`. They are not counted or tracked below.
+>
+> `ableton-cli` is in the catalog as a command-line tool, not a plugin, so it is not counted or tracked below.
 
 ---
 
