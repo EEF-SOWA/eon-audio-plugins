@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EON Audio — Plugin Catalog</title>
+  <meta name="description" content="Unified catalog of 22 EON Audio plugins across 20 repositories: EQs, dynamics, console summing, mastering, spatial FX, synthesizers, and MIDI utilities.">
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --bg-elev: #12161e;
+      --bg-card: #131822;
+      --bg-hover: #191f2c;
+      --bg-stage: #080a0e;
+      --border: rgba(237, 234, 226, 0.09);
+      --border-strong: rgba(237, 234, 226, 0.18);
+      --text: #edeae2;
+      --text-dim: #a6a39a;
+      --text-muted: #727069;
+      --accent: #e2a452;
+      --accent-soft: rgba(226, 164, 82, 0.14);
+      --accent-border: rgba(226, 164, 82, 0.42);
+      --ok: #78b78f;
+      --ok-soft: rgba(120, 183, 143, 0.12);
+      --warn: #d99b52;
+      --warn-soft: rgba(217, 155, 82, 0.14);
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(1200px 420px at 50% -120px, rgba(226, 164, 82, 0.06), transparent 70%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(12, 15, 20, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(160deg, #1b212d 0%, #0d1016 100%);
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(226, 164, 82, 0.65);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stats-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+
+    .stat-num {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-stage);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-dim);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #0c0f14;
+    }
+
+    /* Hero & Controls */
+    .hero {
+      padding: 36px 0 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+      line-height: 1.2;
+    }
+
+    .hero-desc {
+      margin: 0;
+      max-width: 680px;
+      color: var(--text-dim);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 36px 10px 36px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Filter Panel */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-tab {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-dim);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .cat-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .cat-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .cat-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.78;
+    }
+
+    .sub-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg-stage);
+      color: var(--text-dim);
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .chip.active {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 20px 0 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .results-count {
+      font-family: var(--font-mono);
+    }
+
+    .reset-btn {
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-dim);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .reset-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* Card Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      padding-bottom: 56px;
+    }
+
+    @media (max-width: 1040px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .wrap {
+        padding: 0 16px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .stats-strip {
+        display: none;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      outline: none;
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+      background: var(--bg-hover);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.03), transparent 75%),
+        var(--bg-stage);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .card-media img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 3px;
+      transition: transform 0.22s ease;
+      display: block;
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.02);
+    }
+
+    .media-badges {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .media-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 3px 7px;
+      border-radius: 4px;
+      background: rgba(12, 15, 20, 0.86);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      backdrop-filter: blur(6px);
+    }
+
+    .media-badge.multi {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .media-badge.priv {
+      border-color: rgba(217, 155, 82, 0.36);
+      color: var(--warn);
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .card-cat {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card-tagline {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--text-dim);
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .lic-badge {
+      padding: 2px 6px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 55%;
+    }
+
+    .lic-badge.tbd {
+      border-color: rgba(217, 155, 82, 0.28);
+      color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-dim);
+    }
+
+    /* Modal / Lightbox */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 10, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 980px;
+      max-height: 92vh;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+    }
+
+    .modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .modal-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-repo {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-stage);
+      color: var(--text-dim);
+      height: 32px;
+      min-width: 32px;
+      padding: 0 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.14s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .modal-scroll {
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stage-wrap {
+      background: var(--bg-stage);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .stage-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .shot-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .shot-tab {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-dim);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .shot-tab.active {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .stage-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .stage-img-box {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      max-height: 56vh;
+    }
+
+    .stage-img-box img {
+      max-width: 100%;
+      max-height: calc(56vh - 32px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .modal-backdrop {
+        padding: 10px;
+      }
+      .modal-scroll {
+        padding: 16px;
+      }
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+
+    .summary-text {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .highlights-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .highlights-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.55;
+    }
+
+    .highlights-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    .meta-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .meta-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .meta-key {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      flex-shrink: 0;
+    }
+
+    .meta-val {
+      color: var(--text);
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+
+    .val-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: rgba(120, 183, 143, 0.06);
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.55;
+    }
+
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: #0c0f14;
+      font-weight: 600;
+      font-size: 14px;
+      transition: filter 0.15s ease;
+    }
+
+    .cta-link:hover {
+      filter: brightness(1.07);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span class="brand-dot"></span></div>
+        <div>
+          <h1 class="brand-title">EON Audio</h1>
+          <div class="brand-sub" id="brandSub">Unified Audio Plugin Catalog</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="stats-strip" id="statsStrip" aria-label="Catalog summary"></div>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <h2 class="hero-title" id="heroTitle">Studio DSP &amp; Instrument Suite</h2>
+          <p class="hero-desc" id="heroDesc">
+            All 22 audio plugins, synthesizers, and utilities across 20 EON Audio repositories — built in Rust and C++20.
+          </p>
+        </div>
+
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="8.8" cy="8.8" r="5.8"></circle>
+            <path d="M13.2 13.2L17 17" stroke-linecap="round"></path>
+          </svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Search plugins, DSP, formats..." autocomplete="off">
+          <button id="searchClear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Categories"></div>
+        <div class="sub-filters">
+          <div class="filter-group">
+            <span class="filter-label" id="formatLabel">Format</span>
+            <div class="filter-group" id="formatChips"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label" id="stackLabel">Stack</span>
+            <div class="filter-group" id="stackChips"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <span class="results-count" id="resultsCount"></span>
+        <button type="button" class="reset-btn" id="resetBtn"></button>
+      </div>
+    </section>
+
+    <section class="grid" id="pluginGrid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div id="footerNote">EON Audio Plugin Suite &middot; Self-contained catalog (no external CDNs).</div>
+      <div class="footer-links">
+        <a href="catalog.json" target="_blank" rel="noopener">catalog.json</a>
+        <a href="https://github.com/eefsowa-source" target="_blank" rel="noopener">eefsowa-source</a>
+        <a href="https://github.com/EEF-SOWA" target="_blank" rel="noopener">EEF-SOWA</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-bar">
+        <div class="modal-bar-left">
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <span class="modal-repo" id="modalRepo"></span>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="icon-btn" id="prevPluginBtn" title="Previous plugin" aria-label="Previous plugin">&#8592;</button>
+          <button type="button" class="icon-btn" id="nextPluginBtn" title="Next plugin" aria-label="Next plugin">&#8594;</button>
+          <button type="button" class="icon-btn" id="closeModalBtn" title="Close (Esc)" aria-label="Close">&times;</button>
+        </div>
+      </div>
+
+      <div class="modal-scroll">
+        <div class="stage-wrap">
+          <div class="stage-tabs">
+            <div class="shot-tabs" id="shotTabs"></div>
+            <span class="stage-hint" id="stageHint"></span>
+          </div>
+          <div class="stage-img-box">
+            <img id="modalImg" src="" alt="">
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <div>
+            <h4 class="section-label" id="lblOverview">Overview</h4>
+            <p class="summary-text" id="modalSummary"></p>
+            <h4 class="section-label" id="lblHighlights">Technical Highlights</h4>
+            <ul class="highlights-list" id="modalHighlights"></ul>
+          </div>
+
+          <div class="meta-panel">
+            <div class="meta-card">
+              <div class="meta-row">
+                <span class="meta-key" id="lblCategory">Category</span>
+                <span class="meta-val" id="metaCategory"></span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-key" id="lblStack">Stack</span>
+                <span class="meta-val" id="metaStack"></span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-key" id="lblLicense">License</span>
+                <span class="meta-val" id="metaLicense"></span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-key" id="lblStatus">Visibility</span>
+                <span class="meta-val" id="metaVisibility"></span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-key" id="lblFormats">Formats</span>
+                <span class="meta-val" id="metaFormats"></span>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="section-label" id="lblValidation">Validation Status</h4>
+              <div class="val-box" id="modalValidation"></div>
+            </div>
+
+            <a class="cta-link" id="modalGithub" href="#" target="_blank" rel="noopener">
+              <span id="modalGithubText">Open on GitHub</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CATALOG = {
+  "suite": "EON Audio Plugin Catalog",
+  "repositoryCount": 20,
+  "pluginCount": 22,
+  "screenshotCount": 24,
+  "categories": [
+    {
+      "id": "EQ & Tone",
+      "labelEn": "EQ & Tone",
+      "labelKo": "EQ & 톤"
+    },
+    {
+      "id": "Dynamics & Color",
+      "labelEn": "Dynamics & Color",
+      "labelKo": "다이내믹스 & 컬러"
+    },
+    {
+      "id": "Console & Mastering",
+      "labelEn": "Console & Mastering",
+      "labelKo": "콘솔 & 마스터링"
+    },
+    {
+      "id": "Spatial & Multi-FX",
+      "labelEn": "Spatial & Multi-FX",
+      "labelKo": "공간계 & 멀티 FX"
+    },
+    {
+      "id": "Synthesizers & Instruments",
+      "labelEn": "Synthesizers & Instruments",
+      "labelKo": "신시사이저 & 악기"
+    },
+    {
+      "id": "Utility & MIDI",
+      "labelEn": "Utility & MIDI",
+      "labelKo": "유틸리티 & MIDI"
+    }
+  ],
+  "plugins": [
+    {
+      "id": "fullteq",
+      "repo": "Fullteq",
+      "name": "Fullteq",
+      "category": "EQ & Tone",
+      "formats": [
+        "VST3",
+        "AU",
+        "Standalone"
+      ],
+      "stack": "C++20 / JUCE 8",
+      "license": "AGPL-3.0",
+      "visibility": "public",
+      "githubUrl": "https://github.com/eefsowa-source/Fullteq",
+      "screenshots": [
+        {
+          "src": "screenshots/fullteq.png",
+          "labelEn": "Front Panel",
+          "labelKo": "프론트 패널"
+        }
+      ],
+      "taglineEn": "Passive tube program equalizer with five-stage network, triode saturation, and hysteresis transformer core.",
+      "taglineKo": "5단 패시브 회로망, 3극관 새추레이션, 히스테리시스 트랜스포머 코어를 모델링한 패시브 튜브 프로그램 EQ.",
+      "summaryEn": "Fullteq (0.9.0 Beta) is a passive tube program equalizer for macOS Universal 2. It models a five-stage passive EQ network paired with a triode-style saturation stage and an output transformer core featuring hysteresis and high-frequency iron loss across 44.1–192 kHz hosts.",
+      "summaryKo": "Fullteq(0.9.0 Beta)는 macOS Universal 2용 패시브 튜브 프로그램 이퀄라이저입니다. 5단 패시브 EQ 네트워크에 3극관 스타일 새추레이션과 히스테리시스·고주파 철손을 포함한 트랜스포머 코어를 결합했으며 44.1~192 kHz 샘플레이트를 지원합니다.",
+      "highlightsEn": [
+        "Five-stage passive program EQ topology with simultaneous boost and attenuation interaction",
+        "Triode-style vacuum tube saturation and transformer core hysteresis with HF iron loss",
+        "macOS 11+ Universal 2 (arm64 + x86_64) supporting 44.1 to 192 kHz",
+        "Licensed under AGPL-3.0 with JUCE 8.0.6 and embedded Jost typeface (SIL OFL 1.1)"
+      ],
+      "highlightsKo": [
+        "부스트와 감쇄가 상호작용하는 5단 패시브 프로그램 EQ 토폴로지",
+        "3극관 스타일 진공관 새추레이션 및 히스테리시스·고주파 철손 트랜스포머 코어",
+        "macOS 11+ Universal 2(arm64 + x86_64), 44.1~192 kHz 지원",
+        "AGPL-3.0 라이선스(JUCE 8.0.6, Jost 폰트 SIL OFL 1.1 포함)"
+      ],
+      "validationEn": "Passes offline FullteqTests DSP suite, pluginval strictness 10 (VST3), auval (AU), and Ableton Live 12.4.6 check. Unsigned/not notarized.",
+      "validationKo": "오프라인 FullteqTests DSP 스위트, pluginval strictness 10(VST3), auval(AU), Ableton Live 12.4.6 확인 완료. 미서명·미공증 상태."
+    },
+    {
+      "id": "eon-1073-god",
+      "repo": "eon-audio-god",
+      "name": "EON 1073 GOD",
+      "category": "EQ & Tone",
+      "formats": [
+        "VST3",
+        "AU",
+        "Standalone"
+      ],
+      "stack": "C++20 / JUCE 8",
+      "license": "GPL-3.0 (JUCE AGPLv3)",
+      "visibility": "public",
+      "githubUrl": "https://github.com/eefsowa-source/eon-audio-god",
+      "screenshots": [
+        {
+          "src": "screenshots/eon-1073-god.png",
+          "labelEn": "EON 1073 GOD Panel",
+          "labelKo": "EON 1073 GOD 패널"
+        }
+      ],
+      "taglineEn": "Heavy-coloration transformer-coupled 3-band console EQ with Jiles-Atherton hysteresis and Koren triode.",
+      "taglineKo": "Jiles-Atherton 히스테리시스와 Koren 3극관 스테이지를 상시 적용한 트랜스포머 결합 3밴드 콘솔 EQ.",
+      "summaryEn": "EON 1073 GOD is a coloration-first transformer-coupled 3-band console equalizer with stepped frequencies, proportional-Q mid bell, and switched high-pass filter. Its saturation path stays engaged continuously using Jiles-Atherton input/output transformers, an inductor resonator, Newton-Raphson Koren triode, ADAA, and 8×–32× oversampling.",
+      "summaryKo": "EON 1073 GOD는 착색을 최우선으로 설계한 트랜스포머 결합 3밴드 콘솔 EQ입니다. 스텝 주파수와 비례 Q 미드 벨, 스위치형 HPF를 갖추고 있으며 Jiles-Atherton 입출력 트랜스포머, 인덕터 공진기, Newton-Raphson Koren 3극관, ADAA, 8×~32× 오버샘플링이 항상 신호 경로에 동작합니다.",
+      "highlightsEn": [
+        "Jiles-Atherton input & output transformer hysteresis plus inductor resonator and Koren triode",
+        "Double-precision shelf, peak, and HPF filters stable at up to 32× oversampling",
+        "Quality modes: Eco 8× (ADAA2), Liquid 16×, GOD 32×, and GOD+ NR 32×",
+        "Stepped 3-band EQ (LOW ±24 dB, proportional-Q MID ±24 dB, HIGH ±24 dB) + HPF"
+      ],
+      "highlightsKo": [
+        "Jiles-Atherton 입출력 트랜스포머 히스테리시스, 인덕터 공진기, Koren 3극관 모델",
+        "최대 32× 오버샘플링에서도 안정적인 배정밀도 셸프·피크·HPF 필터",
+        "Eco 8×(ADAA2), Liquid 16×, GOD 32×, GOD+ NR 32× 품질 모드",
+        "스텝 3밴드 EQ(LOW/MID/HIGH ±24 dB, 비례 Q 미드) 및 HPF"
+      ],
+      "validationEn": "Passes CTest (including zero-allocation processBlock and ASan/UBSan DSP tests), pluginval strictness 10 (VST3 & AU), and auval -strict -stress 20. DAW session not tested on latest revision.",
+      "validationKo": "CTest(무할당 processBlock 및 ASan/UBSan DSP 테스트 포함), pluginval strictness 10(VST3/AU), auval -strict -stress 20 통과. 최신 리비전 DAW 세션 미검증."
+    },
+    {
+      "id": "eon-737-god",
+      "repo": "eon-audio-god",
+      "name": "EON 737 GOD",
+      "category": "EQ & Tone",
+      "formats": [
+        "VST3",
+        "AU",
+        "Standalone"
+      ],
+      "stack": "C++20 / JUCE 8",
+      "license": "GPL-3.0 (JUCE AGPLv3)",
+      "visibility": "public",
+      "githubUrl": "https://github.com/eefsowa-source/eon-audio-god",
+      "screenshots": [
+        {
+          "src": "screenshots/eon-737-god.png",
+          "labelEn": "EON 737 GOD Panel",
+          "labelKo": "EON 737 GOD 패널"
+        }
+      ],
+      "taglineEn": "Class-A 4-band tube equalizer with supply sag, thermal drift, dielectric absorption, and 32 kHz air shelf.",
+      "taglineKo": "전원 새그, 열 드리프트, 유전체 흡수 메모리와 32 kHz 에어 셸프를 갖춘 클래스 A 4밴드 튜브 EQ.",
+      "summaryEn": "EON 737 GOD is a coloration-first Class-A tube equalizer with four bands (including two sweepable midrange peaks and a boost-only high shelf up to 32 kHz that engages a second Class-A path). Features supply sag, thermal drift, dielectric-absorption memory, ADAA1 tanh, and 8×–32× oversampling.",
+      "summaryKo": "EON 737 GOD는 착색 중심의 클래스 A 4밴드 진공관 EQ입니다. 스윕 가능한 2개 미드 밴드와 32 kHz 설정 시 2차 클래스 A 경로가 추가되는 하이 셸프를 갖추며, 전원 새그·열 드리프트·유전체 흡수 메모리·ADAA1·8×~32× 오버샘플링을 지원합니다.",
+      "highlightsEn": [
+        "Class-A tube stage with supply sag, thermal drift, dielectric-absorption memory, and Koren triode blend",
+        "4-band topology: LOW shelf (15–150 Hz), LOW MID (30–450 Hz), HIGH MID (200 Hz–2.8 kHz), HIGH air shelf (10–32 kHz)",
+        "32 kHz high-shelf setting engages a secondary Class-A parallel air path above 0 dB",
+        "8×, 16×, and 32× oversampling modes with double-precision EQ filter coefficients"
+      ],
+      "highlightsKo": [
+        "전원 새그·열 드리프트·유전체 흡수 메모리 및 Koren 3극관 블렌드가 결합된 클래스 A 튜브 스테이지",
+        "4밴드 구성: LOW 셸프(15~150 Hz), LOW MID(30~450 Hz), HIGH MID(200 Hz~2.8 kHz), HIGH 에어 셸프(10~32 kHz)",
+        "32 kHz 하이 셸프 부스트 시 보조 클래스 A 병렬 에어 경로 활성화",
+        "배정밀도 필터 계수와 8×/16×/32× 오버샘플링 품질 모드"
+      ],
+      "validationEn": "Passes CTest (zero-allocation processBlock & ASan/UBSan DSP checks), pluginval strictness 10 (VST3 & AU), and auval -strict -stress 20. DAW session not tested on latest revision.",
+      "validationKo": "CTest(무할당 processBlock 및 ASan/UBSan DSP 테스트 포함), pluginval strictness 10(VST3/AU), auval -strict -stress 20 통과. 최신 리비전 DAW 세션 미검증."
+    },
+    {
+      "id": "ee-1073",
+      "repo": "EEVE1073-private",
+      "name": "EE-1073",
+      "category": "EQ & Tone",
+      "formats": [
+        "VST3",
+        "AU",
+        "Standalone"
+      ],
+      "stack": "C++20 / JUCE 9",
+      "license": "Unlicensed (TBD)",
+      "visibility": "private-prep",
+      "githubUrl": "https://github.com/eefsowa-source/EEVE1073-private",
+      "screenshots": [
+        {
+          "src": "screenshots/ee-1073.png",
+          "labelEn": "EE-1073 Channel Strip",
+          "labelKo": "EE-1073 채널 스트립"
+        }
+      ],
+      "taglineEn": "Behavioral mic-preamp and 3-band EQ channel strip with 4× polyphase oversampling and JUCE-free DSP core.",
+      "taglineKo": "4× 폴리페이즈 오버샘플링과 독립형 DSP 코어를 갖춘 마이크 프리앰프 및 3밴드 EQ 채널 스트립.",
+      "summaryEn": "EE-1073 is a behavioral mic-preamp and 3-band EQ channel strip for macOS Universal 2. Its JUCE-free shared DSP core (also reusable by an optional Max external) runs at 4× half-band polyphase IIR oversampling with drive-dependent even harmonics, switched HPF, low/high shelves, and a gain-coupled mid bell.",
+      "summaryKo": "EE-1073은 macOS Universal 2용 마이크 프리앰프 및 3밴드 EQ 채널 스트립입니다. 선택적 Max 익스터널과 공유되는 JUCE 독립형 DSP 코어가 4× 하프밴드 폴리페이즈 IIR 오버샘플링으로 동작하며, 드라이브 연동 짝수 배음·스위치형 HPF·로우/하이 셸프·게인 연동 미드 벨을 제공합니다.",
+      "highlightsEn": [
+        "Drive-dependent preamp saturation (-20 to +30 dB) with even-harmonic growth",
+        "12 kHz high shelf (±16 dB), 6-frequency gain-coupled mid bell (±18 dB), 4-frequency low shelf (±16 dB), and 4-step HPF",
+        "4× half-band polyphase IIR oversampling with latency reporting, EQL bypass, and phase invert",
+        "Standalone JUCE-free C++20 DSP core shared across plug-in and optional Max external"
+      ],
+      "highlightsKo": [
+        "입력 드라이브(-20~+30 dB)에 비례해 짝수 배음이 증가하는 프리앰프 새추레이션",
+        "12 kHz 하이 셸프(±16 dB), 6단 게인 연동 미드 벨(±18 dB), 4단 로우 셸프(±16 dB), 4단 HPF",
+        "레이턴시 보고 지원 4× 하프밴드 폴리페이즈 IIR 오버샘플링, EQL 바이패스, 위상 반전",
+        "플러그인과 선택적 Max 익스터널이 공유하는 JUCE 독립형 C++20 DSP 코어"
+      ],
+      "validationEn": "Universal 2 Release build passes, CTest 5/5 passed, pluginval 1.0.4 strictness 10 (VST3) passed. auval, Max external, and DAW listening tests not run on latest revision.",
+      "validationKo": "Universal 2 릴리스 빌드, CTest 5/5, pluginval 1.0.4 strictness 10(VST3) 통과. 최신 리비전 auval·Max 익스터널·DAW 청음 테스트 미실행."
+    },
+    {
+      "id": "eon-eq",
+      "repo": "eon-eq",
+      "name": "EON EQ",
+      "category": "EQ & Tone",
+      "formats": [
+        "macOS App"
+      ],
+      "stack": "Rust / egui + eframe",
+      "license": "MIT",
+      "visibility": "public",
+      "githubUrl": "https://github.com/EEF-SOWA/eon-eq",
+      "screenshots": [
+        {
+          "src": "screenshots/eon-eq.png",
+          "labelEn": "Menu Bar PEQ Editor",
+          "labelKo": "메뉴 바 PEQ 에디터"
+        }
+      ],
+      "taglineEn": "Lightweight macOS 14.2+ menu bar app for system-wide 8-band parametric EQ via Core Audio Process Tap.",
+      "taglineKo": "Core Audio Process Tap으로 별도 가상 드라이버 없이 동작하는 macOS 14.2+ 시스템 전역 8밴드 파라메트릭 EQ.",
+      "summaryEn": "EON EQ is a lightweight macOS menu bar application written in Rust that delivers system-wide 8-band parametric EQ with preamp and a 0.5 ms S-curve lookahead peak limiter. Works out of the box via macOS Core Audio Process Tap without third-party loopback drivers, plus an optional built-in Core Audio HAL driver (`EON EQ.driver`) for low-latency playback.",
+      "summaryKo": "EON EQ는 Rust로 작성된 경량 macOS 메뉴 바 앱으로, 프리앰프·8밴드 파라메트릭 EQ·0.5 ms S-커브 룩어헤드 피크 리미터를 시스템 오디오 전역에 적용합니다. 서드파티 루프백 없이 Core Audio Process Tap으로 즉시 동작하며, 저지연 재생용 내장 Core Audio HAL 드라이버(`EON EQ.driver`)도 선택 사용할 수 있습니다.",
+      "highlightsEn": [
+        "Zero-driver setup using native macOS 14.2+ Core Audio Process Tap",
+        "Optional built-in Core Audio HAL driver (EON EQ.driver) for low-latency routing",
+        "Preamp + 8-band parametric EQ + 0.5 ms S-curve lookahead peak limiter",
+        "Clean MIT-licensed Rust codebase with egui/eframe editor"
+      ],
+      "highlightsKo": [
+        "서드파티 드라이버 없이 즉시 동작하는 macOS 14.2+ Core Audio Process Tap",
+        "저지연 라우팅을 위한 선택형 내장 Core Audio HAL 드라이버(EON EQ.driver)",
+        "프리앰프 + 8밴드 파라메트릭 EQ + 0.5 ms S-커브 룩어헤드 피크 리미터",
+        "MIT 라이선스 Rust + egui/eframe 기반 경량 구현"
+      ],
+      "validationEn": "App unit tests (`cargo test`) and HAL driver unit tests (`driver/cargo test`) included; hardware Core Audio device tests run manually.",
+      "validationKo": "앱 단위 테스트(`cargo test`) 및 HAL 드라이버 단위 테스트(`driver/cargo test`) 포함; 실제 Core Audio 장치 테스트는 수동 실행."
+    },
+    {
+      "id": "ii76",
+      "repo": "ii76",
+      "name": "EE-1176 mkii",
+      "category": "Dynamics & Color",
+      "formats": [
+        "VST3",
+        "AU",
+        "Standalone"
+      ],
+      "stack": "C++20 / iPlug2",
+      "license": "Unlicensed (TBD)",
+      "visibility": "public",
+      "githubUrl": "https://github.com/eefsowa-source/ii76",
+      "screenshots": [
+        {
+          "src": "screenshots/ii76.png",
+          "labelEn": "EE-1176 mkii Faceplate",
+          "labelKo": "EE-1176 mkii 페이스플레이트"
+        }
+      ],
+      "taglineEn": "FET limiting amplifier with program-dependent two-stage release, All-Buttons-In mode, and oversampled saturation.",
+      "taglineKo": "프로그램 연동 2단 릴리스, 올-버튼 모드, 오버샘플링 배음 새추레이션을 갖춘 FET 리미팅 앰프.",
+      "summaryEn": "EE-1176 mkii (`ii76`) is a macOS FET limiting amplifier built with C++20 and iPlug2. It models classic 1176-style FET gain reduction, program-dependent two-stage release, All-Buttons-In (\"British\") circuit reconfiguration, and oversampled odd/even harmonic saturation alongside modern parallel mix and sidechain controls.",
+      "summaryKo": "EE-1176 mkii(`ii76`)는 C++20과 iPlug2로 제작된 macOS용 FET 리미팅 앰프 플러그인입니다. 클래식 1176 스타일 FET 게인 리덕션, 프로그램 연동 2단 릴리스, 올-버튼(\"British\") 회로 재구성, 오버샘플링 홀수/짝수 배음 새추레이션에 병렬 믹스와 사이드체인 기능을 더했습니다.",
+      "highlightsEn": [
+        "Classic 1176-style FET gain reduction with program-dependent two-stage release",
+        "All-Buttons-In (British) circuit reconfiguration plus Color Box harmonic shaping",
+        "1×/2×/4× oversampled odd/even harmonic saturation with PDC-aligned wet/dry mix",
+        "Mono (1-1) and Stereo (2-2) support with ad-hoc signed VST3, AU, and Standalone bundles"
+      ],
+      "highlightsKo": [
+        "프로그램 연동 2단 릴리스를 갖춘 클래식 1176 스타일 FET 게인 리덕션",
+        "올-버튼(British) 회로 재구성 및 Color Box 배음 셰이핑",
+        "PDC 정렬 병렬 믹스와 1×/2×/4× 오버샘플링 홀수/짝수 배음 새추레이션",
+        "모노(1-1)·스테레오(2-2) 지원 VST3, AU, Standalone 번들"
+      ],
+      "validationEn": "13/13 offline DSP test suites pass, pluginval strictness 10 (VST3) passes, auval (aufx Ee11 EEFL) passes, Rust UI prototype 24/24 tests + clippy clean. Live DAW & blind A/B pending.",
+      "validationKo": "오프라인 DSP 테스트 스위트 13/13 통과, pluginval strictness 10(VST3) 및 auval(aufx Ee11 EEFL) 통과, Rust UI 프로토타입 24/24 테스트 통과. 라이브 DAW·블라인드 A/B 대기 중."
+    },
+    {
+      "id": "ee-1176",
+      "repo": "EEVE1073-private",
+      "name": "EE-1176",
+      "category": "Dynamics & Color",
+      "formats": [
+        "VST3",
+        "AU",
+        "Standalone"
+      ],
+      "stack": "C++20 / JUCE 9",
+      "license": "Unlicensed (TBD)",
+      "visibility": "private-prep",
+      "githubUrl": "https://github.com/eefsowa-source/EEVE1073-private",
+      "screenshots": [
+        {
+          "src": "screenshots/ee-1176.png",
+          "labelEn": "EE-1176 Compressor Panel",
+          "labelKo": "EE-1176 컴프레서 패널"
+        }
+      ],
+      "taglineEn": "Dual-mono FET-style feedback compressor with ratio-dependent threshold and 4× polyphase oversampling.",
+      "taglineKo": "레이시오 연동 스레숄드와 4× 폴리페이즈 오버샘플링을 갖춘 듀얼 모노 FET 피드백 컴프레서.",
+      "summaryEn": "EE-1176 is a behavioral FET-style feedback compressor paired with EE-1073 in the `EEVE1073-private` repository. It combines a feedback detector, ratio-dependent threshold, soft knee, and gain-reduction-coupled saturation inside a JUCE-free C++20 core running at 4× half-band polyphase IIR oversampling.",
+      "summaryKo": "EE-1176은 `EEVE1073-private` 저장소에서 EE-1073과 함께 제공되는 FET 피드백 컴프레서입니다. 피드백 디텍터, 레이시오 연동 스레숄드, 소프트 니, 게인 리덕션 연동 새추레이션을 JUCE 독립형 C++20 코어와 4× 하프밴드 폴리페이즈 IIR 오버샘플링으로 구현했습니다.",
+      "highlightsEn": [
+        "Feedback detector with ratio-dependent threshold and soft-knee compression curve",
+        "Saturation stage that tracks instantaneous gain reduction",
+        "Independent dual-mono channel detection inside a 4× oversampled JUCE-free DSP core",
+        "macOS Universal 2 (arm64 + x86_64) VST3, AU, and Standalone targets"
+      ],
+      "highlightsKo": [
+        "레이시오 연동 스레숄드와 소프트 니 커브를 갖춘 피드백 디텍터",
+        "실시간 게인 리덕션을 추종하는 비선형 새추레이션 스테이지",
+        "4× 오버샘플링 JUCE 독립형 DSP 코어 기반 독립 듀얼 모노 디텍션",
+        "macOS Universal 2(arm64 + x86_64) VST3, AU, Standalone 타깃"
+      ],
+      "validationEn": "Universal 2 Release build passes, CTest 5/5 passed, pluginval 1.0.4 strictness 10 (VST3) passed. auval and DAW listening tests not run on latest revision.",
+      "validationKo": "Universal 2 릴리스 빌드, CTest 5/5, pluginval 1.0.4 strictness 10(VST3) 통과. 최신 리비전 auval 및 DAW 청음 테스트 미실행."
+    },
+    {
+      "id": "tube-comp",
+      "repo": "Tube-comp",
+      "name": "EON-Vari mu DSP",
+      "category": "Dynamics & Color",
+      "formats": [
+        "VST3",
+        "AU",
+        "Standalone"
+      ],
+      "stack": "C++20 / JUCE 9",
+      "license": "Unlicensed (TBD)",
+      "visibility": "public",
+      "githubUrl": "https://github.com/eefsowa-source/Tube-comp",
+      "screenshots": [
+        {
+          "src": "screenshots/tube-comp.png",
+          "labelEn": "EON-Vari mu Faceplate",
+          "labelKo": "EON-Vari mu 페이스플레이트"
+        }
+      ],
+      "taglineEn": "Variable-mu tube compressor coupling log-domain dynamics with a WDF 12AX7 triode stage and iron transformer.",
+      "taglineKo": "로그 도메인 다이내믹스와 WDF 12AX7 3극관 스테이지·출력 트랜스포머를 결합한 베리-뮤 튜브 컴프레서.",
+      "summaryEn": "EON-Vari mu DSP (`Tube-comp`) is a variable-mu vacuum tube compressor built with C++20 and JUCE 9.0.2. It pairs a log-domain feedback/feedforward soft-knee compressor with a Wave Digital Filter (WDF) 12AX7 triode stage whose grid bias tracks per-sample gain reduction, followed by an optional output transformer iron stage and linear-phase FIR oversampling.",
+      "summaryKo": "EON-Vari mu DSP(`Tube-comp`)는 C++20과 JUCE 9.0.2로 제작된 베리-뮤 진공관 컴프레서입니다. 로그 도메인 피드백/피드포워드 소프트 니 컴프레서에 샘플 단위 게인 리덕션을 추종하는 WDF 12AX7 3극관 바이어스 스테이지, 선택형 출력 트랜스포머 아이언 스테이지, 리니어 페이즈 FIR 오버샘플링을 결합했습니다.",
+      "highlightsEn": [
+        "Wave Digital Filter (WDF) 12AX7 triode stage with per-sample grid-bias coupling to gain reduction",
+        "Log-domain soft-knee dynamics supporting both feedback and feedforward topologies",
+        "Optional output transformer iron coloration and linear-phase FIR oversampling",
+        "Phase-aligned parallel dry delay line, VU calibration/ballistics, and mono/stereo support"
+      ],
+      "highlightsKo": [
+        "샘플 단위 게인 리덕션에 그리드 바이어스가 연동되는 WDF 12AX7 3극관 스테이지",
+        "피드백·피드포워드 토폴로지를 모두 지원하는 로그 도메인 소프트 니 다이내믹스",
+        "선택형 출력 트랜스포머 아이언 착색 및 리니어 페이즈 FIR 오버샘플링",
+        "위상 정렬 드라이 딜레이 라인, VU 발리스틱, 모노/스테레오 버스 지원"
+      ],
+      "validationEn": "15/15 CTest DSP & processor suites pass, pluginval strictness 10 (VST3 & AU) passes, auval (aufx Eonc EEFL) passes. Interactive DAW session pending.",
+      "validationKo": "CTest DSP·프로세서 테스트 15/15 통과, pluginval strictness 10(VST3/AU) 및 auval(aufx Eonc EEFL) 통과. 라이브 DAW 세션 확인 대기 중."
+    },
+    {
+      "id": "silk",
+      "repo": "silk",
+      "name": "Silk",
+      "category": "Dynamics & Color",
+      "formats": [
+        "VST3",
+        "CLAP",
+        "Standalone"
+      ],
+      "stack": "Rust / nice-plug + egui",
+      "license": "ISC (Cargo.toml only)",
+      "visibility": "public",
+      "githubUrl": "https://github.com/eefsowa-source/silk",
+      "screenshots": [
+        {
+          "src": "screenshots/silk.png",
+          "labelEn": "3-Band Exciter UI",
+          "labelKo": "3밴드 익사이터 UI"
+        }
+      ],
+      "taglineEn": "Three-band harmonic exciter with 23 saturation characters, smile curve, and air shelf.",
+      "taglineKo": "23가지 새추레이션 캐릭터, 스마일 커브, 에어 셸프를 갖춘 3밴드 하모닉 익사이터.",
+      "summaryEn": "Silk (0.1.0) is a three-band stereo harmonic exciter written in Rust with nice-plug and egui. It splits audio at 200 Hz and 4 kHz, runs each band independently through any of 23 saturation characters (tape, triode, tube, transformer, germanium, sine fold, and more) with individual drive and mix, and finishes with a smile curve and air shelf.",
+      "summaryKo": "Silk(0.1.0)는 Rust(nice-plug + egui)로 개발된 3밴드 스테레오 하모닉 익사이터입니다. 200 Hz와 4 kHz 크로스오버로 신호를 나눈 뒤 각 밴드에 테이프·3극관·튜브·트랜스포머·게르마늄·사인 폴드 등 23가지 새추레이션 캐릭터와 드라이브/믹스를 개별 적용하고 스마일 커브와 에어 셸프로 마무리합니다.",
+      "highlightsEn": [
+        "Three independent frequency bands (< 200 Hz, 200 Hz–4 kHz, > 4 kHz) with per-band character, drive, and mix",
+        "23 selectable nonlinear saturation characters spanning tape, tube, transformer, germanium, and wavefolding",
+        "Post-band musical smile curve and high-frequency air shelf shaping",
+        "Zero-warning Rust implementation shipping as VST3, CLAP, and Standalone"
+      ],
+      "highlightsKo": [
+        "200 Hz 미만 / 200 Hz~4 kHz / 4 kHz 이상 3개 독립 밴드별 캐릭터·드라이브·믹스",
+        "테이프·튜브·트랜스포머·게르마늄·웨이브폴드 등 23종 비선형 새추레이션 캐릭터",
+        "후단 스마일 커브 및 고역 에어 셸프 톤 셰이핑",
+        "경고 없는 Rust 코드베이스, VST3·CLAP·Standalone 지원"
+      ],
+      "validationEn": "17 unit tests pass (macOS arm64 & Linux x86_64), cargo clippy -D warnings clean, pluginval strictness 10 (VST3) passes, clap-validator passes (34 passed, 0 failed). DAW listening unverified.",
+      "validationKo": "단위 테스트 17개 통과(macOS/Linux), clippy 경고 0, pluginval strictness 10(VST3) 및 clap-validator(34 통과, 0 실패) 통과. DAW 청음 미확인."
+    },
+    {
+      "id": "yinyeng",
+      "repo": "YinYeng",
+      "name": "YinYeng",
+      "category": "Dynamics & Color",
+      "formats": [
+        "VST3",
+        "AU",
+        "Standalone"
+      ],
+      "stack": "C++20 / JUCE 8",
+      "license": "Unlicensed (TBD)",
+      "visibility": "public",
+      "githubUrl": "https://github.com/EEF-SOWA/YinYeng",
+      "screenshots": [
+        {
+          "src": "screenshots/yinyeng.png",
+          "labelEn": "YIN / YANG Harmonic Panel",
+          "labelKo": "YIN / YANG 하모닉 패널"
+        }
+      ],
+      "taglineEn": "Program-dependent odd (YIN) and even (YANG) harmonic color processor that keeps the full-band dry signal intact.",
+      "taglineKo": "원본 드라이 신호를 손상 없이 유지하며 프로그램 연동 홀수(YIN)·짝수(YANG) 배음 잔여분만 더하는 컬러 프로세서.",
+      "summaryEn": "YinYeng is a dual-macro harmonic color processor for macOS built with C++20, JUCE 8, and `chowdsp_wdf`. YIN adds level-following odd harmonics (3rd, 5th) via a polynomial and push-pull triode stage, while YANG adds even harmonics (2nd, 4th) via a polynomial and WDF diode cascade—blending only the harmonic residual onto the untouched dry signal.",
+      "summaryKo": "YinYeng은 C++20, JUCE 8, `chowdsp_wdf`로 개발된 macOS용 듀얼 매크로 하모닉 컬러 플러그인입니다. YIN은 다항식과 푸시-풀 3극관 스테이지로 홀수 배음(3·5차)을, YANG은 다항식과 WDF 다이오드 캐스케이드로 짝수 배음(2·4차)을 생성하며 풀밴드 드라이 신호를 그대로 둔 채 배음 잔여분만 더합니다.",
+      "highlightsEn": [
+        "Residual-only harmonic addition keeps the full-band dry signal phase-intact",
+        "YIN macro generates program-dependent odd harmonics (3rd/5th) via push-pull triode stage",
+        "YANG macro generates program-dependent even harmonics (2nd/4th) via WDF diode cascade",
+        "Multiple window sizes and switchable skins with automated layout contract tests"
+      ],
+      "highlightsKo": [
+        "풀밴드 드라이 신호를 손상 없이 유지하고 배음 잔여분만 합산하는 아키텍처",
+        "푸시-풀 3극관 스테이지 기반 프로그램 연동 홀수 배음(3·5차) YIN 매크로",
+        "WDF 다이오드 캐스케이드 기반 프로그램 연동 짝수 배음(2·4차) YANG 매크로",
+        "다중 창 크기 및 스킨 전환 지원, 레이아웃 계약 자동 테스트 포함"
+      ],
+      "validationEn": "16/16 CTest checks pass (including editor layout contract), pluginval strictness 10 (VST3 & AU) passes, and auval passes on arm64 Release build. DAW listening not included.",
+      "validationKo": "CTest 16/16(에디터 레이아웃 계약 포함), pluginval strictness 10(VST3/AU), auval 통과(arm64 Release). DAW 청음 테스트 미포함."
+    },
+    {
+      "id": "console-sum",
+      "repo": "console-sum",
+      "name": "Console Sum",
+      "category": "Console & Mastering",
+      "formats": [
+        "VST3",
+        "Standalone",
+        "M4L"
+      ],
+      "stack": "Rust / nih-plug + egui",
+      "license": "ISC (VST3: GPL-3.0)",
+      "visibility": "public",
+      "githubUrl": "https://github.com/eefsowa-source/console-sum",
+      "screenshots": [
+        {
+          "src": "screenshots/console-sum-channel.png",
+          "labelEn": "Channel Mode",
+          "labelKo": "채널 모드"
+        },
+        {
+          "src": "screenshots/console-sum-bus.png",
+          "labelEn": "Bus Mode",
+          "labelKo": "버스 모드"
+        }
+      ],
+      "taglineEn": "Paired Channel/Bus console summing plugin where a single track nulls mathematically and character emerges from multi-track summing.",
+      "taglineKo": "단일 트랙은 수학적으로 완전 상쇄되고 여러 트랙이 버스에 합쳐질 때만 아날로그 상호작용이 생기는 채널/버스 서밍 플러그인.",
+      "summaryEn": "Console Sum is a Rust-based analog console summing processor with paired Channel encoder and Bus decoder modes. Because the encoder and decoder form an exact mathematical inverse, a solo track cancels to zero color while multiple summed tracks interact across six console models with configurable drive, bleed, and load.",
+      "summaryKo": "Console Sum은 채널 인코더와 버스 디코더가 정확한 수학적 역함수 쌍을 이루는 Rust 기반 콘솔 서밍 플러그인입니다. 단일 트랙에서는 착색이 상쇄되고, 여러 트랙이 버스에 모일 때만 6가지 콘솔 모델·드라이브·블리드·로드에 따른 아날로그 상호변조 특성이 나타납니다.",
+      "highlightsEn": [
+        "Exact mathematical Channel-encode / Bus-decode inverse guarantees single-track null",
+        "Six console character models with Drive, Summing, Channels, Output, Bleed, and Load controls",
+        "Includes VST3, Standalone (macOS & Windows CI), and Max for Live device (`max/ConsoleSum.amxd`)",
+        "73 unit/DSP/UI layout tests covering single-track null, IMD growth, aliasing, and golden renders"
+      ],
+      "highlightsKo": [
+        "채널 인코더·버스 디코더의 정확한 역함수 설계로 단일 트랙 완전 널(null) 보장",
+        "6종 콘솔 모델과 Drive, Summing, Channels, Output, Bleed, Load 컨트롤",
+        "VST3, Standalone(macOS/Windows CI) 및 Max for Live 디바이스(`max/ConsoleSum.amxd`) 포함",
+        "단일 트랙 널·IMD 증가·앨리어싱·레이아웃을 검증하는 73개 자동 테스트"
+      ],
+      "validationEn": "73 tests pass (macOS arm64 & Linux x86_64), cargo clippy clean, pluginval strictness 10 (VST3) passes. Current UI in DAW and M4L device not yet re-checked.",
+      "validationKo": "테스트 73개 통과(macOS/Linux), clippy 클린, pluginval strictness 10(VST3) 통과. 최신 UI 기준 DAW 및 M4L 재검증 미실행."
+    },
+    {
+      "id": "eec",
+      "repo": "EEC",
+      "name": "EEC",
+      "category": "Console & Mastering",
+      "formats": [
+        "VST3",
+        "AU",
+        "Standalone"
+      ],
+      "stack": "C++20 / JUCE 8",
+      "license": "Unlicensed (TBD)",
+      "visibility": "public",
+      "githubUrl": "https://github.com/eefsowa-source/EEC",
+      "screenshots": [
+        {
+          "src": "screenshots/eec-channel.png",
+          "labelEn": "EEC Channel Strip",
+          "labelKo": "EEC 채널 스트립"
+        },
+        {
+          "src": "screenshots/eec-bus.png",
+          "labelEn": "EEC Bus",
+          "labelKo": "EEC 버스"
+        }
+      ],
+      "taglineEn": "Linked Channel and Bus virtual console emulation where track levels share bus headroom and neighbouring strips bleed.",
+      "taglineKo": "연결된 인스턴스가 하나의 가상 콘솔을 공유해 헤드룸과 인접 채널 크로스토크가 상호작용하는 채널/버스 서밍 쌍.",
+      "summaryEn": "EEC (0.1.0) is a two-plug-in macOS analog console summing suite (`EEC` on tracks, `EEC Bus` on the mix bus) built with C++20 and JUCE 8.0.9. Linked instances communicate through a shared virtual console registry so each channel's level affects bus headroom and adjacent strips cross-bleed, with 35 samples reported latency at 48 kHz.",
+      "summaryKo": "EEC(0.1.0)는 트랙용 `EEC`와 믹스 버스용 `EEC Bus` 두 플러그인으로 구성된 C++20/JUCE 8.0.9 콘솔 서밍 스위트입니다. LINK를 켜면 인스턴스들이 가상 콘솔 레지스트리를 공유해 채널 레벨이 서로의 헤드룸에 영향을 주고 인접 스트립 간 블리드가 발생합니다(48 kHz 기준 35샘플 레이턴시 보고).",
+      "highlightsEn": [
+        "Paired `EEC` track strip and `EEC Bus` mix-bus processor sharing a live virtual console registry",
+        "Dynamic multi-track headroom interaction and adjacent-channel crosstalk when LINK is enabled",
+        "Mono and stereo support with 35-sample latency reporting at 48 kHz",
+        "Includes optional DEMO edition build flag (`-DEEC_EDITION=DEMO`) and headless DSP-only target"
+      ],
+      "highlightsKo": [
+        "실시간 가상 콘솔 레지스트리를 공유하는 `EEC` 채널 스트립 + `EEC Bus` 페어",
+        "LINK 활성화 시 멀티트랙 헤드룸 상호작용 및 인접 채널 크로스토크 구현",
+        "모노/스테레오 지원, 48 kHz 기준 35샘플 호스트 레이턴시 보고",
+        "DEMO 에디션 빌드 옵션 및 JUCE 없는 DSP 코어 단독 테스트 타깃 지원"
+      ],
+      "validationEn": "DSP, registry, link, and offscreen UI tests pass; pluginval strictness 10 passes on both VST3 plug-ins (including editor checks). auval and DAW listening tests pending.",
+      "validationKo": "DSP·레지스트리·링크·오프스크린 UI 테스트 및 양쪽 VST3 pluginval strictness 10(에디터 포함) 통과. auval 및 DAW 청음 테스트 대기 중."
+    },
+    {
+      "id": "neural-master",
+      "repo": "ai-mastering",
+      "name": "Neural Master",
+      "category": "Console & Mastering",
+      "formats": [
+        "VST3",
+        "CLAP",
+        "Standalone"
+      ],
+      "stack": "Rust / nice-plug + egui",
+      "license": "ISC / GPL-3.0 (Unaligned)",
+      "visibility": "public",
+      "githubUrl": "https://github.com/eefsowa-source/ai-mastering",
+      "screenshots": [
+        {
+          "src": "screenshots/neural-master.png",
+          "labelEn": "Neural Master Editor",
+          "labelKo": "Neural Master 에디터"
+        }
+      ],
+      "taglineEn": "On-device AI-assisted mastering plugin (with companion Neural Track) for reference tone matching, glue, width, and peak ceiling.",
+      "taglineKo": "레퍼런스 톤 매칭, 글루, 스테레오 폭, 라우드니스·피크 실링을 온디바이스로 제안하는 AI 보조 마스터링 플러그인.",
+      "summaryEn": "Neural Master (0.1.0, accompanied by `Neural Track` in the same workspace) is an on-device mastering plugin written in Rust with nice-plug and egui. It analyzes your mix, suggests transparent gain staging, glue, width, and drag-and-drop WAV reference tone matching, writes every suggestion into inspectable manual controls, and caps peaks via a 4× oversampled limiter (120 samples latency at 48 kHz).",
+      "summaryKo": "Neural Master(0.1.0, 동일 워크스페이스에 보조 플러그인 `Neural Track` 포함)는 Rust(nice-plug + egui)로 작성된 온디바이스 AI 보조 마스터링 플러그인입니다. 믹스를 분석해 게인 스테이징·글루·폭·WAV 드래그앤드롭 레퍼런스 톤 매칭을 제안하고 모든 제안을 수동 컨트롤에 투명하게 반영하며, 4× 오버샘플링 리미터(48 kHz 기준 120샘플 레이턴시)로 실링을 제어합니다.",
+      "highlightsEn": [
+        "100% on-device mix analysis with transparent, editable suggestions written directly into manual controls",
+        "Drag-and-drop WAV reference tone matching (first 60 s) plus target loudness and 4× oversampled peak limiter",
+        "Companion `Neural Track` plugin streams multi-track hints over local link to `Neural Master`",
+        "18-state automated headless UI layout test suite verifying text legibility and 32 px hit targets"
+      ],
+      "highlightsKo": [
+        "모든 AI 제안을 수동 컨트롤로 투명하게 확인·수정할 수 있는 100% 온디바이스 분석",
+        "WAV 드래그앤드롭 레퍼런스 톤 매칭(앞 60초) 및 타깃 라우드니스·4× 오버샘플링 피크 리미터",
+        "로컬 링크로 트랙 힌트를 전송하는 보조 플러그인 `Neural Track` 포함",
+        "18가지 UI 상태에서 텍스트 잘림과 32 px 클릭 영역을 자동 검증하는 헤드리스 테스트"
+      ],
+      "validationEn": "144 workspace tests & clippy pass; pluginval strictness 10 passes (Master & Track VST3); clap-validator passes on Neural Master (34/34) but 2 failures remain on Neural Track. Early WIP; DAW & listening tests pending.",
+      "validationKo": "워크스페이스 테스트 144개 및 clippy 통과, pluginval strictness 10 통과(Master/Track VST3), clap-validator는 Neural Master 통과(34/34)·Neural Track 2건 실패. 초기 WIP 단계로 DAW·청음 테스트 대기 중."
+    },
+    {
+      "id": "seedspace",
+      "repo": "seedspace",
+      "name": "Seedspace",
+      "category": "Spatial & Multi-FX",
+      "formats": [
+        "VST3",
+        "CLAP",
+        "Standalone"
+      ],
+      "stack": "Rust / nih-plug + egui",
+      "license": "GPL-3.0-or-later",
+      "visibility": "public",
+      "githubUrl": "https://github.com/eefsowa-source/seedspace",
+      "screenshots": [
+        {
+          "src": "screenshots/seedspace.png",
+          "labelEn": "Seedspace Editor (Seed 2961)",
+          "labelKo": "Seedspace 에디터 (Seed 2961)"
+        }
+      ],
+      "taglineEn": "Deterministic seed-driven (0–9999) algorithmic reverb, 8-tap echo network, and pentatonic pitch shimmer.",
+      "taglineKo": "0~9999 시드 번호로 8개 에코 경로·패닝·감쇠·피치 시프트를 결정론적으로 생성하는 리버브 & 딜레이.",
+      "summaryEn": "Seedspace is a deterministic seed-driven reverb and multi-tap delay written in Rust with nih-plug and egui. Choosing any seed from 0 to 9999 defines the exact topology of eight echo paths—their lengths, stereo positions, darkening rates, and pitch shifts—while a single Diffuse knob morphs seamlessly from eight distinct echoes (0%) to a dense reverb tail (100%).",
+      "summaryKo": "Seedspace는 Rust(nih-plug + egui)로 제작된 시드 기반 알고리즘 리버브·딜레이 플러그인입니다. 0~9999 사이의 시드가 8개 에코 경로의 길이·스테레오 위치·고역 감쇠·피치 시프트를 결정하며, 같은 시드는 항상 같은 공간을 재현합니다. Diffuse 노브 하나로 8개 독립 에코(0%)부터 촘촘한 리버브 테일(100%)까지 연속 전환됩니다.",
+      "highlightsEn": [
+        "10,000 reproducible acoustic spaces (seeds 0–9999) governing 8 echo lines, panning, damping, and pitch",
+        "Continuous Diffuse morph from 8 discrete rhythmic echoes (0%) to dense ambient reverb (100%)",
+        "Prism / Tune pitch-shifting network (minor pentatonic) with soft-limited wet bus",
+        "Knob locks, dice randomization handles, and full keyboard accessibility"
+      ],
+      "highlightsKo": [
+        "8개 에코 라인의 길이·패닝·댐핑·피치를 결정론적으로 재현하는 10,000개 시드(0~9999)",
+        "Diffuse 노브 하나로 8개 독립 에코(0%)에서 촘촘한 리버브 테일(100%)까지 연속 모핑",
+        "마이너 펜타토닉 기반 Prism/Tune 피치 시프트 및 소프트 리미티드 웻 버스",
+        "노브 잠금, 주사위 랜덤화 핸들, 키보드 조작 지원"
+      ],
+      "validationEn": "60 workspace DSP & editor tests pass (macOS arm64 & Linux x86_64), clippy clean, Release VST3/CLAP/Standalone builds verified. Unsigned ad-hoc arm64 installer.",
+      "validationKo": "워크스페이스 DSP·에디터 테스트 60개 통과(macOS/Linux), clippy 클린, VST3/CLAP/Standalone 릴리스 빌드 확인. 미공증 arm64 인스톨러."
+    },
+    {
+      "id": "multi-fx-rack",
+      "repo": "multi-fx-rack",
+      "name": "Multi FX Rack",
+      "category": "Spatial & Multi-FX",
+      "formats": [
+        "VST3",
+        "CLAP",
+        "Standalone"
+      ],
+      "stack": "Rust / nih-plug + egui",
+      "license": "ISC (VST3: GPL-3.0)",
+      "visibility": "public",
+      "githubUrl": "https://github.com/eefsowa-source/multi-fx-rack",
+      "screenshots": [
+        {
+          "src": "screenshots/multi-fx-rack.png",
+          "labelEn": "23-Slot Console Rack UI",
+          "labelKo": "23슬롯 콘솔 랙 UI"
+        }
+      ],
+      "taglineEn": "23-slot stereo serial multi-effect in a handheld-console shell with zero-latency oversampled saturation block.",
+      "taglineKo": "핸드헬드 콘솔 쉘에 23개 직렬 이펙트 슬롯과 제로 레이턴시 4× 오버샘플링 블록을 담은 스테레오 멀티 FX.",
+      "summaryEn": "Multi FX Rack is a 23-slot stereo multi-effect plugin written in Rust with nih-plug and egui inside a playful handheld-console faceplate. Every module sits visible on one screen in a fixed serial chain with one-click randomization, while the nonlinear Amp-through-Clipper block runs at 4× minimum-phase polyphase IIR oversampling with ADAA1 and zero reported latency.",
+      "summaryKo": "Multi FX Rack은 핸드헬드 콘솔 외형 안에 23개 스테레오 이펙트 모듈을 한 화면에 배치한 Rust(nih-plug + egui) 멀티 FX입니다. 고정 직렬 체인에서 원하는 모듈을 켜거나 주사위로 즉시 조합할 수 있으며, Amp~Clipper 비선형 구간은 제로 레이턴시 최소위상 4× 폴리페이즈 IIR 오버샘플링과 1차 ADAA로 처리합니다.",
+      "highlightsEn": [
+        "23 stereo effect slots on one single-screen handheld-console faceplate in a fixed serial chain",
+        "Instant dice randomization for experimental sound-design chains",
+        "Amp-through-Clipper block runs at 4× (2× at 88.2/96 kHz) minimum-phase IIR oversampling + ADAA1 with zero latency",
+        "Ships as VST3, CLAP, and Standalone with headless UI layout verification"
+      ],
+      "highlightsKo": [
+        "한 화면 핸드헬드 콘솔 UI에 배치된 23개 고정 직렬 스테레오 이펙트 슬롯",
+        "사운드 디자인 영감을 위한 원클릭 주사위 랜덤화",
+        "제로 레이턴시 최소위상 IIR 4× 오버샘플링 + 1차 ADAA 기반 Amp~Clipper 비선형 블록",
+        "VST3, CLAP, Standalone 지원 및 헤드리스 UI 레이아웃 자동 검증"
+      ],
+      "validationEn": "72 tests pass (macOS arm64 & Linux x86_64), pluginval strictness 10 (VST3) passes, clap-validator passes (34 passed, 0 failed). DAW listening check pending.",
+      "validationKo": "테스트 72개 통과(macOS/Linux), pluginval strictness 10(VST3) 및 clap-validator(34 통과, 0 실패) 통과. DAW 청음 확인 대기 중."
+    },
+    {
+      "id": "aoi-yume",
+      "repo": "aoi-yume",
+      "name": "Aoi YUME",
+      "category": "Synthesizers & Instruments",
+      "formats": [
+        "VST3",
+        "AU",
+        "Standalone"
+      ],
+      "stack": "C++20 / JUCE 8",
+      "license": "Unlicensed (TBD)",
+      "visibility": "public",
+      "githubUrl": "https://github.com/eefsowa-source/aoi-yume",
+      "screenshots": [
+        {
+          "src": "screenshots/aoi-yume.png",
+          "labelEn": "Aoi YUME Rompler Panel",
+          "labelKo": "Aoi YUME 롬플러 패널"
+        }
+      ],
+      "taglineEn": "Polyphonic SoundFont 2 (.sf2) rompler with per-voice saturation, 1×–8× oversampled tape/wavefolder bus, and stereo FX.",
+      "taglineKo": "보이스별 새추레이션, 1×~8× 오버샘플링 테이프/웨이브폴더 버스, 스테레오 FX를 결합한 폴리포닉 SF2 롬플러.",
+      "summaryEn": "Aoi YUME (Blue Dream) is a polyphonic SoundFont 2 (`.sf2`) rompler instrument built with C++20 and JUCE 8.0.14. It pairs band-limited, sample-accurate SF2 voice playback with per-voice ADSR/drive/filter, a 1×–8× oversampled master bus (tape drive, wavefolder, resonant low-pass filter), a zero-latency post-bus compressor, and stereo modulation/time FX.",
+      "summaryKo": "Aoi YUME(Blue Dream)는 C++20과 JUCE 8.0.14로 만든 폴리포닉 SoundFont 2(`.sf2`) 롬플러 악기입니다. 대역 제한·샘플 정확도 SF2 보이스 재생에 보이스별 드라이브/필터, 1×~8× 오버샘플링 마스터 버스(테이프 드라이브·웨이브폴더·공진 LPF), 제로 레이턴시 포스트 버스 컴프레서, 스테레오 모듈레이션/타임 FX를 통합했습니다.",
+      "highlightsEn": [
+        "Sample-accurate, band-limited SoundFont 2 (.sf2) playback with local SF2 loading via LOAD button",
+        "Per-voice ADSR, nonlinear saturation, and filter plus CC7/CC11 gain and CC10 pan",
+        "1×–8× oversampled master bus: Tape Drive → Wavefolder → Resonant LPF",
+        "Zero-latency post-bus compressor, stereo modulation/time FX, and headless `ui_shot` renderer"
+      ],
+      "highlightsKo": [
+        "LOAD 버튼으로 로컬 `.sf2` 뱅크를 불러오는 대역 제한·샘플 정확도 SoundFont 2 재생",
+        "보이스별 ADSR·비선형 새추레이션·필터 및 MIDI CC7/CC11/CC10 지원",
+        "1×~8× 오버샘플링 마스터 버스(테이프 드라이브 → 웨이브폴더 → 공진 LPF)",
+        "제로 레이턴시 포스트 버스 컴프레서, 스테레오 FX, 헤드리스 `ui_shot` 렌더러"
+      ],
+      "validationEn": "217/217 CTest checks pass (DSP, SF2, rompler, pluginval VST3 strictness 10), ad-hoc codesign & packaging fixture pass. AU auval on updated bundle & REAPER listening pending.",
+      "validationKo": "CTest 217/217(DSP·SF2·롬플러·pluginval VST3 strictness 10) 및 패키징/코드사인 검증 통과. 최신 AU `auval` 및 REAPER 청음 대기 중."
+    },
+    {
+      "id": "va-pirus",
+      "repo": "va-pirus",
+      "name": "VA Pirus",
+      "category": "Synthesizers & Instruments",
+      "formats": [
+        "VST3",
+        "CLAP"
+      ],
+      "stack": "Rust / nice-plug + egui",
+      "license": "ISC (Cargo.toml only)",
+      "visibility": "public",
+      "githubUrl": "https://github.com/eefsowa-source/va-pirus",
+      "screenshots": [
+        {
+          "src": "screenshots/va-pirus.png",
+          "labelEn": "VA Pirus Synth Panel",
+          "labelKo": "VA Pirus 신스 패널"
+        }
+      ],
+      "taglineEn": "16-voice virtual analog trance synthesizer with 7-saw supersaw, saturating 4-pole ladder filter, and built-in FX.",
+      "taglineKo": "7-소우 슈퍼소우, 새추레이션 4폴 래더 필터, 내장 FX를 탑재한 16보이스 버추얼 아날로그 트랜스 신스.",
+      "summaryEn": "VA Pirus is a 16-voice virtual analog synthesizer written in Rust (nice-plug + egui) aimed at trance leads, plucks, pads, and basses. It pairs a 7-saw supersaw engine with a saturating 4-pole ladder filter and onboard chorus, tempo-synced delay, and reverb—shipping as a macOS Universal VST3 and CLAP instrument.",
+      "summaryKo": "VA Pirus는 트랜스 리드·플럭·패드·베이스를 겨냥해 Rust(nice-plug + egui)로 제작된 16보이스 버추얼 아날로그 신시사이저입니다. 7-소우 슈퍼소우 엔진과 새추레이션 4폴 래더 필터에 코러스·템포 싱크 딜레이·리버브를 결합했으며 macOS Universal VST3/CLAP으로 빌드됩니다.",
+      "highlightsEn": [
+        "16-voice polyphonic virtual analog architecture featuring a 7-saw supersaw oscillator",
+        "Saturating 4-pole ladder filter with onboard chorus, tempo-synced delay, and reverb",
+        "Rendering verified across 44.1, 48, 96, and 192 kHz sample rates",
+        "macOS Universal (arm64 + x86_64) VST3 & CLAP with clean Rust clippy/test suite"
+      ],
+      "highlightsKo": [
+        "7-소우 슈퍼소우 오실레이터를 탑재한 16보이스 폴리포닉 버추얼 아날로그 엔진",
+        "새추레이션 4폴 래더 필터 및 내장 코러스·템포 싱크 딜레이·리버브",
+        "44.1, 48, 96, 192 kHz 샘플레이트 렌더링 검증 완료",
+        "macOS Universal(arm64 + x86_64) VST3 및 CLAP 지원"
+      ],
+      "validationEn": "69 unit/integration/UI tests pass (macOS arm64 & Linux x86_64), clippy -D warnings clean, pluginval strictness 10 (VST3) passes, clap-validator passes (36/36). Latest panel redesign not yet DAW-tested.",
+      "validationKo": "단위/통합/UI 테스트 69개 통과(macOS/Linux), clippy 경고 0, pluginval strictness 10(VST3) 및 clap-validator(36/36) 통과. 최신 패널 개편본 DAW 테스트 대기 중."
+    },
+    {
+      "id": "mini-eef",
+      "repo": "Mini-EEF",
+      "name": "Mini-EEF",
+      "category": "Synthesizers & Instruments",
+      "formats": [
+        "VST3",
+        "AU",
+        "Standalone"
+      ],
+      "stack": "C++20 / JUCE 8",
+      "license": "GPL-3.0 (JUCE AGPLv3)",
+      "visibility": "public",
+      "githubUrl": "https://github.com/eefsowa-source/Mini-EEF",
+      "screenshots": [
+        {
+          "src": "screenshots/mini-eef.png",
+          "labelEn": "Mini-EEF Synth Panel",
+          "labelKo": "Mini-EEF 신스 패널"
+        }
+      ],
+      "taglineEn": "4-oscillator polyphonic VA synth with 8-layer unison, multimode filter, 4-slot mod matrix, and one-screen FX.",
+      "taglineKo": "4오실레이터, 8레이어 유니슨, 멀티모드 필터, 4슬롯 모듈레이션 매트릭스, 원스크린 FX를 갖춘 폴리포닉 VA 신스.",
+      "summaryEn": "Mini-EEF (currently appearing in hosts as `EEF-JP8000`) is a polyphonic virtual-analog synthesizer built with C++20 and JUCE 8.0.14. It combines four band-limited oscillators, up to eight unison layers per voice, a multimode filter with dedicated envelope, a four-slot modulation matrix, and onboard delay, chorus, and reverb on one screen.",
+      "summaryKo": "Mini-EEF(현재 호스트 표시명 `EEF-JP8000`)는 C++20과 JUCE 8.0.14로 만든 폴리포닉 버추얼 아날로그 신시사이저입니다. 대역 제한 4오실레이터, 보이스당 최대 8레이어 유니슨, 전용 엔벨로프가 달린 멀티모드 필터, 4슬롯 모듈레이션 매트릭스, 딜레이·코러스·리버브를 한 화면에 담았습니다.",
+      "highlightsEn": [
+        "Four band-limited virtual-analog oscillators with up to 8 unison layers per voice",
+        "Multimode filter with dedicated filter envelope plus 4-slot modulation matrix",
+        "Single-screen onboard delay, chorus, and reverb effects",
+        "GPL-3.0 licensed with JUCE 8.0.14 (AGPLv3) and full macOS VST3, AU, Standalone targets"
+      ],
+      "highlightsKo": [
+        "보이스당 최대 8유니슨 레이어를 지원하는 대역 제한 4오실레이터 VA 엔진",
+        "전용 필터 엔벨로프가 결합된 멀티모드 필터 및 4슬롯 모듈레이션 매트릭스",
+        "한 화면에서 제어하는 내장 딜레이·코러스·리버브",
+        "GPL-3.0 라이선스(JUCE 8.0.14 AGPLv3), macOS VST3·AU·Standalone 지원"
+      ],
+      "validationEn": "6/6 CTest suites pass (preset state, real-time contract, numeric DSP, harmonics, MIDI, editor layout), pluginval strictness 10 (VST3 & AU) passes, auval (aumu MnEf EEFL) passes. DAW listening pending.",
+      "validationKo": "CTest 6/6(프리셋·실시간 계약·수치 DSP·배음·MIDI·레이아웃), pluginval strictness 10(VST3/AU), auval(aumu MnEf EEFL) 통과. DAW 청음 테스트 대기 중."
+    },
+    {
+      "id": "eonisya",
+      "repo": "EONisya-private",
+      "name": "EONisya (EON MOTIF6)",
+      "category": "Synthesizers & Instruments",
+      "formats": [
+        "VST3",
+        "AU",
+        "Standalone"
+      ],
+      "stack": "C++20 / JUCE 8",
+      "license": "Unlicensed (TBD)",
+      "visibility": "private-prep",
+      "githubUrl": "https://github.com/eefsowa-source/EONisya-private",
+      "screenshots": [
+        {
+          "src": "screenshots/eonisya.png",
+          "labelEn": "Perform Page Prototype",
+          "labelKo": "Perform 페이지 프로토타입"
+        }
+      ],
+      "taglineEn": "Early-stage 128-voice workstation-style polyphonic synthesizer prototype with 4-oscillator engine and SVF.",
+      "taglineKo": "4오실레이터 엔진과 공진 SVF를 탑재한 128보이스 워크스테이션 스타일 폴리포닉 신스 프로토타입.",
+      "summaryEn": "EONisya (appearing in hosts as `EON MOTIF6`) is an early-stage 128-voice polyphonic software synthesizer prototype built with C++20 and JUCE 8.0.14. Each voice runs four detuned `tanh`-shaped sine oscillators into a resonant low-pass state-variable filter with key follow, filter ADSR, post-filter drive, and parallel chorus/reverb sends across Perform, Voice, and Mixing pages.",
+      "summaryKo": "EONisya(호스트 표시명 `EON MOTIF6`)는 C++20과 JUCE 8.0.14로 개발 중인 128보이스 폴리포닉 신시사이저 프로토타입입니다. 각 보이스는 `tanh` 셰이핑된 4개의 디튠 사인 오실레이터, 키 팔로우·전용 ADSR이 달린 공진 로우패스 SVF, 드라이브, 병렬 코러스/리버브 센드를 갖추고 있으며 Perform·Voice·Mixing 페이지를 제공합니다.",
+      "highlightsEn": [
+        "128-voice polyphonic engine with quietest-voice stealing",
+        "Four detuned tanh-shaped oscillators per voice into a resonant low-pass SVF with key follow & filter ADSR",
+        "Parallel chorus and reverb send architecture across Perform, Voice, and Mixing tabs",
+        "Honest prototype status: workstation screen text, keyboard, and Song/Pattern tabs are layout placeholders"
+      ],
+      "highlightsKo": [
+        "가장 작은 볼륨의 보이스를 우선 할당 해제하는 128보이스 폴리포닉 엔진",
+        "보이스당 4개 디튠 tanh 오실레이터 + 키 팔로우·전용 ADSR 지원 공진 로우패스 SVF",
+        "Perform, Voice, Mixing 탭에 걸친 병렬 코러스·리버브 센드 구조",
+        "초기 프로토타입: LCD 텍스트·가상 건반·Song/Pattern 탭은 레이아웃 플레이스홀더 상태"
+      ],
+      "validationEn": "Release build passes, CTest RenderSmoke (1/1) passes, pluginval 1.0.4 strictness 10 (VST3) passes. auval and DAW session tests not run; AUv3 target untested.",
+      "validationKo": "릴리스 빌드, CTest RenderSmoke(1/1), pluginval 1.0.4 strictness 10(VST3) 통과. auval·DAW 세션 미실행, AUv3 타깃 미검증."
+    },
+    {
+      "id": "seoul-dsp",
+      "repo": "Wavetable-private",
+      "name": "SEOUL DSP",
+      "category": "Synthesizers & Instruments",
+      "formats": [
+        "VST3",
+        "AU",
+        "Standalone"
+      ],
+      "stack": "C++20 / JUCE 8",
+      "license": "Unlicensed (TBD)",
+      "visibility": "private-prep",
+      "githubUrl": "https://github.com/eefsowa-source/Wavetable-private",
+      "screenshots": [
+        {
+          "src": "screenshots/seoul-dsp.png",
+          "labelEn": "SEOUL DSP Wavetable Editor",
+          "labelKo": "SEOUL DSP 웨이브테이블 에디터"
+        }
+      ],
+      "taglineEn": "Three-oscillator hybrid wavetable synthesizer with 16×2048 drawable frames, 128-voice pool, and 90 visual themes.",
+      "taglineKo": "직접 그릴 수 있는 16×2048 웨이브테이블, 128보이스 풀, 90종 에디터 룩을 갖춘 3오실레이터 하이브리드 신스.",
+      "summaryEn": "SEOUL DSP (`Wavetable-private` / `HybridWavetable`) is a three-oscillator hybrid wavetable synthesizer prototype for macOS 12+ Universal 2 built with C++20 and JUCE 8.0.14. Each oscillator morphs across 16 band-limited mip-mapped 2048-sample frames with direct waveform drawing, Shift-drag harmonic editing, audio import, up to 8 unison voices, multimode 6–24 dB/oct filter, arpeggiator, FX, and 90 editor themes.",
+      "summaryKo": "SEOUL DSP(`Wavetable-private` / `HybridWavetable`)는 C++20과 JUCE 8.0.14로 만든 macOS 12+ Universal 2용 3오실레이터 하이브리드 웨이브테이블 신스 프로토타입입니다. 대역 제한 밉맵이 적용된 16×2048 프레임 모핑, 파형 직접 그리기, Shift-드래그 하모닉 편집, 오디오 임포트, 오실레이터당 최대 8유니슨, 6~24 dB/oct 필터, 아르페지에이터, 90종 에디터 룩을 제공합니다.",
+      "highlightsEn": [
+        "3 band-limited wavetable oscillators morphing 16 frames × 2048 samples with up to 8 unison voices each (128-voice pool)",
+        "Interactive waveform drawing, Shift-drag harmonic editing (with Undo/Redo), and audio-file import",
+        "LP/HP/BP filter (6–24 dB/oct) with drive, dual ADSR, dual 5-shape LFOs, arpeggiator, delay, reverb, and width",
+        "MIDI CC Learn, 12 factory presets, A/B compare, and 90 pure-visual editor looks"
+      ],
+      "highlightsKo": [
+        "대역 제한 밉맵 16프레임×2048샘플 모핑 3오실레이터 및 각 최대 8유니슨(128보이스 풀)",
+        "드래그 파형 그리기, Shift-드래그 하모닉 편집(Undo/Redo 지원), 오디오 파일 임포트",
+        "6~24 dB/oct 드라이브 멀티모드 필터, 듀얼 ADSR/LFO, 아르페지에이터, 딜레이·리버브·스테레오 폭",
+        "MIDI CC Learn, 팩토리 프리셋 12종, A/B 비교, 90가지 비주얼 에디터 룩"
+      ],
+      "validationEn": "Universal 2 Release build passes, pluginval 1.0.4 strictness 10 (VST3) passes. CTest 18/19 pass — `InitPatch` currently fails (-45.9 LUFS vs -18 ±1 target). auval & DAW session pending.",
+      "validationKo": "Universal 2 릴리스 빌드 및 pluginval 1.0.4 strictness 10(VST3) 통과. CTest는 18/19 통과(`InitPatch` 테스트가 -45.9 LUFS로 -18 ±1 기준 실패). auval 및 DAW 세션 대기 중."
+    },
+    {
+      "id": "la-spectrum",
+      "repo": "la-spectrum",
+      "name": "LA Spectrum",
+      "category": "Utility & MIDI",
+      "formats": [
+        "VST3"
+      ],
+      "stack": "Rust / nih-plug + egui",
+      "license": "ISC (VST3: GPL-3.0)",
+      "visibility": "public",
+      "githubUrl": "https://github.com/EEF-SOWA/la-spectrum",
+      "screenshots": [
+        {
+          "src": "screenshots/la-spectrum.png",
+          "labelEn": "24-Band Analyzer & Meters",
+          "labelKo": "24밴드 애널라이저 & 미터"
+        }
+      ],
+      "taglineEn": "Zero-latency pass-through 24-band spectrum, short-term LUFS, true-peak, and correlation analyzer with local UDP telemetry.",
+      "taglineKo": "24밴드 스펙트럼·단기 LUFS·트루 피크·스테레오 상관도를 표시하고 로컬 UDP로 텔레메트리를 송신하는 제로 레이턴시 애널라이저.",
+      "summaryEn": "LA Spectrum is a zero-latency pass-through VST3 analyzer written in Rust with nih-plug and egui. It displays a 24-band log-spaced spectrum (40 Hz–16 kHz) with 1.5 s peak hold, short-term K-weighted LUFS, 4× interpolated true peak with click-to-clear CLIP latch, and stereo correlation—while streaming 29-field ASCII UDP packets (`127.0.0.1:47123`, 10×/s) from a lock-free background thread.",
+      "summaryKo": "LA Spectrum은 Rust(nih-plug + egui)로 작성된 제로 레이턴시 패스스루 VST3 애널라이저입니다. 40 Hz~16 kHz 로그 간격 24밴드 스펙트럼(1.5초 피크 홀드), K-가중 단기 LUFS, 4× 보간 트루 피크(CLIP 래치), 스테레오 상관도를 표시하며 락-프리 백그라운드 스레드로 로컬 UDP(`127.0.0.1:47123`, 초당 10회) 텔레메트리를 전송합니다.",
+      "highlightsEn": [
+        "Lock-free, allocation-free pass-through audio callback adding zero latency",
+        "24 log-spaced spectrum bands (40 Hz–16 kHz) with 1.5 s peak-hold markers on a −72 to 0 dB grid",
+        "Short-term K-weighted LUFS, 4× interpolated true-peak (dBTP) with CLIP latch, and stereo correlation meter",
+        "Per-track Slot ID (0–255) streaming plain-text `LAS2` UDP telemetry to local companions at 10 Hz"
+      ],
+      "highlightsKo": [
+        "메모리 할당·락·I/O 없는 완전 패스스루 오디오 콜백(제로 레이턴시)",
+        "40 Hz~16 kHz 로그 간격 24밴드 스펙트럼 및 1.5초 피크 홀드(−72~0 dB)",
+        "K-가중 단기 LUFS, 4× 보간 트루 피크(CLIP 래치), 스테레오 상관도 미터",
+        "트랙별 슬롯 ID(0~255)로 초당 10회 로컬 `LAS2` UDP 텔레메트리 스트리밍"
+      ],
+      "validationEn": "Version 0.1.0 passes `cargo test` (including editor screenshot verification), `cargo clippy --all-targets`, and `pluginval --strictness-level 10` on macOS 15 Apple Silicon.",
+      "validationKo": "0.1.0 기준 `cargo test`(에디터 스크린샷 비교 포함), `cargo clippy --all-targets`, `pluginval --strictness-level 10` 통과(macOS 15 Apple Silicon)."
+    },
+    {
+      "id": "chord-voicer",
+      "repo": "chord-voicer",
+      "name": "Chord Voicer",
+      "category": "Utility & MIDI",
+      "formats": [
+        "VST3",
+        "Standalone",
+        "Web"
+      ],
+      "stack": "Rust / nice-plug + egui",
+      "license": "GPL-3.0-or-later",
+      "visibility": "public",
+      "githubUrl": "https://github.com/EEF-SOWA/chord-voicer",
+      "screenshots": [
+        {
+          "src": "screenshots/chord-voicer.png",
+          "labelEn": "Chord Chart & Piano Roll",
+          "labelKo": "코드 차트 & 피아노 롤"
+        }
+      ],
+      "taglineEn": "Text-to-voicing chord progression generator with smooth voice leading, editable piano roll, and MIDI export.",
+      "taglineKo": "코드 차트를 텍스트로 입력하면 부드러운 보이싱 리딩을 생성하고 피아노 롤 편집과 MIDI 내보내기를 지원하는 도구.",
+      "summaryEn": "Chord Voicer is a single Rust workspace that builds a desktop standalone app, a WebAssembly web app, and a VST3 MIDI plugin from one shared engine and egui editor. Type chord charts with tensions, alterations, and slash basses, generate smooth voice-led progressions across six jazz/pop presets, tweak every note in the piano roll, and export MIDI.",
+      "summaryKo": "Chord Voicer는 하나의 Rust 워크스페이스와 egui 에디터로 데스크톱 앱, WebAssembly 웹 앱, VST3 MIDI 플러그인을 동시에 빌드하는 코드 보이싱 도구입니다. 텐션·얼터레이션·슬래시 베이스를 포함한 코드 차트를 입력하면 6가지 재즈/팝 프리셋으로 자연스러운 보이스 리딩을 생성하고 피아노 롤 편집 및 MIDI 내보내기를 수행합니다.",
+      "highlightsEn": [
+        "Text-based chord chart parser supporting tensions, alterations, slash basses, and multi-chord bars",
+        "Progression-wide smooth voice leading with 6 presets (Jazz rootless/shell/drop 2, Pop close/spread/open triad)",
+        "Interactive piano roll note editor with direct MIDI export",
+        "Single Rust + egui codebase compiling to VST3 MIDI plugin, Desktop Standalone, and Web (WASM)"
+      ],
+      "highlightsKo": [
+        "텐션·얼터레이션·슬래시 베이스·마디 내 다중 코드를 지원하는 텍스트 코드 차트 파서",
+        "6가지 프리셋(Jazz rootless/shell/drop 2, Pop close/spread/open triad) 기반 전체 진행 보이스 리딩",
+        "개별 음표 편집이 가능한 피아노 롤 및 MIDI 파일 내보내기",
+        "단일 Rust + egui 코드베이스로 VST3 MIDI 플러그인·데스크톱·웹(WASM) 동시 빌드"
+      ],
+      "validationEn": "Passes `cargo test --workspace`, `cargo clippy --workspace --all-targets` (macOS arm64), WASM clippy (Linux x86_64), and `pluginval --strictness-level 10` (VST3). Ableton Live playback unverified on current version.",
+      "validationKo": "`cargo test --workspace`, `cargo clippy`(macOS arm64 및 Linux WASM), `pluginval --strictness-level 10`(VST3) 통과. 최신 버전 Ableton Live 재생 미확인."
+    }
+  ]
+};
+
+    const I18N = {
+      en: {
+        brandSub: "Unified Audio Plugin Catalog",
+        heroTitle: "Studio DSP & Instrument Suite",
+        heroDesc: "All 22 audio plugins, synthesizers, and utilities across 20 EON Audio repositories — built in Rust and C++20.",
+        searchPlaceholder: "Search plugins, DSP, formats... (/)",
+        all: "All",
+        format: "Format",
+        stack: "Stack",
+        reset: "Clear filters",
+        pluginsStat: "Plugins",
+        reposStat: "Repos",
+        formatsStat: "Formats",
+        showing: (n, total) => `Showing ${n} of ${total} plugins`,
+        empty: "No plugins match the current filters.",
+        footerNote: "EON Audio Plugin Suite · Self-contained catalog (no external CDNs).",
+        overview: "Overview",
+        highlights: "Technical Highlights",
+        category: "Category",
+        license: "License",
+        visibility: "Status",
+        formats: "Formats",
+        validation: "Validation Status",
+        openGithub: "View Repository on GitHub",
+        publicLabel: "Public Repo",
+        privateLabel: "Private Prep",
+        multiShotBadge: (n) => `${n} UIs`,
+        hintSingle: "← / → navigate plugins · Esc close",
+        hintMulti: "← / → switch views · Shift+←/→ plugins · Esc close"
+      },
+      ko: {
+        brandSub: "통합 오디오 플러그인 카탈로그",
+        heroTitle: "스튜디오 DSP & 인스트루먼트 스위트",
+        heroDesc: "20개 EON Audio 저장소에 걸친 22개 오디오 플러그인·신시사이저·유틸리티 — Rust 및 C++20 기반.",
+        searchPlaceholder: "플러그인, DSP, 포맷 검색... (/)",
+        all: "전체",
+        format: "포맷",
+        stack: "스택",
+        reset: "필터 초기화",
+        pluginsStat: "플러그인",
+        reposStat: "저장소",
+        formatsStat: "포맷",
+        showing: (n, total) => `총 ${total}개 중 ${n}개 플러그인 표시`,
+        empty: "현재 필터 조건과 일치하는 플러그인이 없습니다.",
+        footerNote: "EON Audio 플러그인 스위트 · 외부 CDN 없이 독립 실행되는 카탈로그.",
+        overview: "개요",
+        highlights: "주요 기술 특징",
+        category: "카테고리",
+        license: "라이선스",
+        visibility: "공개 상태",
+        formats: "포맷",
+        validation: "검증 현황",
+        openGithub: "GitHub 저장소 열기",
+        publicLabel: "공개 저장소",
+        privateLabel: "비공개 준비 중",
+        multiShotBadge: (n) => `UI ${n}종`,
+        hintSingle: "← / → 플러그인 이동 · Esc 닫기",
+        hintMulti: "← / → 화면 전환 · Shift+←/→ 플러그인 이동 · Esc 닫기"
+      }
+    };
+
+    const FORMAT_OPTIONS = ["VST3", "AU", "CLAP", "Standalone", "M4L", "Web", "macOS App"];
+    const STACK_OPTIONS = [
+      { id: "all", labelEn: "All", labelKo: "전체" },
+      { id: "rust", labelEn: "Rust", labelKo: "Rust" },
+      { id: "cpp-juce", labelEn: "C++ / JUCE", labelKo: "C++ / JUCE" },
+      { id: "cpp-iplug2", labelEn: "C++ / iPlug2", labelKo: "C++ / iPlug2" }
+    ];
+
+    const state = {
+      lang: "en",
+      category: "All",
+      format: "All",
+      stack: "all",
+      query: "",
+      activePluginId: null,
+      activeShotIdx: 0
+    };
+
+    try {
+      const saved = window.localStorage.getItem("eon-catalog-lang");
+      if (saved === "en" || saved === "ko") state.lang = saved;
+    } catch (_) {}
+
+    const els = {
+      brandSub: document.getElementById("brandSub"),
+      statsStrip: document.getElementById("statsStrip"),
+      heroTitle: document.getElementById("heroTitle"),
+      heroDesc: document.getElementById("heroDesc"),
+      searchInput: document.getElementById("searchInput"),
+      searchClear: document.getElementById("searchClear"),
+      catTabs: document.getElementById("catTabs"),
+      formatLabel: document.getElementById("formatLabel"),
+      formatChips: document.getElementById("formatChips"),
+      stackLabel: document.getElementById("stackLabel"),
+      stackChips: document.getElementById("stackChips"),
+      resultsCount: document.getElementById("resultsCount"),
+      resetBtn: document.getElementById("resetBtn"),
+      pluginGrid: document.getElementById("pluginGrid"),
+      footerNote: document.getElementById("footerNote"),
+      modalBackdrop: document.getElementById("modalBackdrop"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalRepo: document.getElementById("modalRepo"),
+      prevPluginBtn: document.getElementById("prevPluginBtn"),
+      nextPluginBtn: document.getElementById("nextPluginBtn"),
+      closeModalBtn: document.getElementById("closeModalBtn"),
+      shotTabs: document.getElementById("shotTabs"),
+      stageHint: document.getElementById("stageHint"),
+      modalImg: document.getElementById("modalImg"),
+      lblOverview: document.getElementById("lblOverview"),
+      lblHighlights: document.getElementById("lblHighlights"),
+      lblCategory: document.getElementById("lblCategory"),
+      lblStack: document.getElementById("lblStack"),
+      lblLicense: document.getElementById("lblLicense"),
+      lblStatus: document.getElementById("lblStatus"),
+      lblFormats: document.getElementById("lblFormats"),
+      lblValidation: document.getElementById("lblValidation"),
+      modalSummary: document.getElementById("modalSummary"),
+      modalHighlights: document.getElementById("modalHighlights"),
+      metaCategory: document.getElementById("metaCategory"),
+      metaStack: document.getElementById("metaStack"),
+      metaLicense: document.getElementById("metaLicense"),
+      metaVisibility: document.getElementById("metaVisibility"),
+      metaFormats: document.getElementById("metaFormats"),
+      modalValidation: document.getElementById("modalValidation"),
+      modalGithub: document.getElementById("modalGithub"),
+      modalGithubText: document.getElementById("modalGithubText")
+    };
+
+    function t() {
+      return I18N[state.lang];
+    }
+
+    function catLabel(catId) {
+      if (catId === "All") return t().all;
+      const found = CATALOG.categories.find((c) => c.id === catId);
+      if (!found) return catId;
+      return state.lang === "ko" ? found.labelKo : found.labelEn;
+    }
+
+    function matchesStack(plugin, stackKey) {
+      if (stackKey === "all") return true;
+      if (stackKey === "rust") return plugin.stack.startsWith("Rust");
+      if (stackKey === "cpp-juce") return plugin.stack.includes("JUCE");
+      if (stackKey === "cpp-iplug2") return plugin.stack.includes("iPlug2");
+      return true;
+    }
+
+    function matchesQuery(plugin, q) {
+      if (!q) return true;
+      const needle = q.trim().toLowerCase();
+      if (!needle) return true;
+      const hay = [
+        plugin.name,
+        plugin.repo,
+        plugin.category,
+        plugin.stack,
+        plugin.license,
+        plugin.formats.join(" "),
+        plugin.taglineEn,
+        plugin.taglineKo,
+        plugin.summaryEn,
+        plugin.summaryKo,
+        plugin.highlightsEn.join(" "),
+        plugin.highlightsKo.join(" ")
+      ].join(" ").toLowerCase();
+      return hay.includes(needle);
+    }
+
+    function getFilteredPlugins() {
+      return CATALOG.plugins.filter((p) => {
+        if (state.category !== "All" && p.category !== state.category) return false;
+        if (state.format !== "All" && !p.formats.includes(state.format)) return false;
+        if (!matchesStack(p, state.stack)) return false;
+        if (!matchesQuery(p, state.query)) return false;
+        return true;
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderStaticText() {
+      const tr = t();
+      document.documentElement.lang = state.lang;
+      els.brandSub.textContent = tr.brandSub;
+      els.heroTitle.textContent = tr.heroTitle;
+      els.heroDesc.textContent = tr.heroDesc;
+      els.searchInput.placeholder = tr.searchPlaceholder;
+      els.formatLabel.textContent = tr.format;
+      els.stackLabel.textContent = tr.stack;
+      els.resetBtn.textContent = tr.reset;
+      els.footerNote.textContent = tr.footerNote;
+
+      els.statsStrip.innerHTML = [
+        `<span class="stat-pill"><span class="stat-num">${CATALOG.pluginCount}</span> ${escapeHtml(tr.pluginsStat)}</span>`,
+        `<span class="stat-pill"><span class="stat-num">${CATALOG.repositoryCount}</span> ${escapeHtml(tr.reposStat)}</span>`,
+        `<span class="stat-pill"><span class="stat-num">${FORMAT_OPTIONS.length}</span> ${escapeHtml(tr.formatsStat)}</span>`
+      ].join("");
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === state.lang);
+      });
+    }
+
+    function renderFilters() {
+      const tr = t();
+      const cats = [{ id: "All", label: tr.all, count: CATALOG.plugins.length }].concat(
+        CATALOG.categories.map((c) => ({
+          id: c.id,
+          label: state.lang === "ko" ? c.labelKo : c.labelEn,
+          count: CATALOG.plugins.filter((p) => p.category === c.id).length
+        }))
+      );
+
+      els.catTabs.innerHTML = cats.map((c) => `
+        <button type="button" role="tab" aria-selected="${state.category === c.id}" class="cat-tab${state.category === c.id ? " active" : ""}" data-cat="${escapeHtml(c.id)}">
+          <span>${escapeHtml(c.label)}</span>
+          <span class="cat-count">${c.count}</span>
+        </button>
+      `).join("");
+
+      const formats = ["All"].concat(FORMAT_OPTIONS);
+      els.formatChips.innerHTML = formats.map((f) => {
+        const label = f === "All" ? tr.all : f;
+        return `<button type="button" class="chip${state.format === f ? " active" : ""}" data-format="${escapeHtml(f)}">${escapeHtml(label)}</button>`;
+      }).join("");
+
+      els.stackChips.innerHTML = STACK_OPTIONS.map((s) => {
+        const label = state.lang === "ko" ? s.labelKo : s.labelEn;
+        return `<button type="button" class="chip${state.stack === s.id ? " active" : ""}" data-stack="${escapeHtml(s.id)}">${escapeHtml(label)}</button>`;
+      }).join("");
+    }
+
+    function renderGrid() {
+      const tr = t();
+      const list = getFilteredPlugins();
+      els.resultsCount.textContent = tr.showing(list.length, CATALOG.plugins.length);
+
+      const hasFilter = state.category !== "All" || state.format !== "All" || state.stack !== "all" || state.query.trim() !== "";
+      els.resetBtn.classList.toggle("visible", hasFilter);
+      els.searchClear.classList.toggle("visible", state.query.length > 0);
+
+      if (list.length === 0) {
+        els.pluginGrid.innerHTML = `<div class="empty-state">${escapeHtml(tr.empty)}</div>`;
+        return;
+      }
+
+      els.pluginGrid.innerHTML = list.map((p) => {
+        const shot = p.screenshots[0];
+        const tagline = state.lang === "ko" ? p.taglineKo : p.taglineEn;
+        const isTbd = p.license.includes("TBD") || p.license.includes("Unaligned");
+        const badges = [];
+        if (p.screenshots.length > 1) {
+          badges.push(`<span class="media-badge multi">${escapeHtml(tr.multiShotBadge(p.screenshots.length))}</span>`);
+        }
+        if (p.visibility === "private-prep") {
+          badges.push(`<span class="media-badge priv">${escapeHtml(tr.privateLabel)}</span>`);
+        }
+
+        return `
+          <button type="button" class="card" data-id="${escapeHtml(p.id)}">
+            <div class="card-media">
+              <img src="${escapeHtml(shot.src)}" alt="${escapeHtml(p.name)}" loading="lazy">
+              ${badges.length ? `<div class="media-badges">${badges.join("")}</div>` : ""}
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <h3 class="card-title">${escapeHtml(p.name)}</h3>
+                <span class="card-cat">${escapeHtml(catLabel(p.category))}</span>
+              </div>
+              <p class="card-tagline">${escapeHtml(tagline)}</p>
+              <div class="card-pills">
+                ${p.formats.map((f) => `<span class="pill">${escapeHtml(f)}</span>`).join("")}
+              </div>
+              <div class="card-foot">
+                <span>${escapeHtml(p.stack)}</span>
+                <span class="lic-badge${isTbd ? " tbd" : ""}" title="${escapeHtml(p.license)}">${escapeHtml(p.license)}</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderModal() {
+      if (!state.activePluginId) return;
+      const p = CATALOG.plugins.find((item) => item.id === state.activePluginId);
+      if (!p) return;
+
+      const tr = t();
+      const shotIdx = Math.max(0, Math.min(state.activeShotIdx, p.screenshots.length - 1));
+      state.activeShotIdx = shotIdx;
+      const shot = p.screenshots[shotIdx];
+
+      els.modalTitle.textContent = p.name;
+      els.modalRepo.textContent = p.repo;
+      els.modalImg.src = shot.src;
+      els.modalImg.alt = `${p.name} — ${state.lang === "ko" ? shot.labelKo : shot.labelEn}`;
+
+      els.shotTabs.innerHTML = p.screenshots.map((s, idx) => `
+        <button type="button" class="shot-tab${idx === shotIdx ? " active" : ""}" data-shot="${idx}">
+          ${escapeHtml(state.lang === "ko" ? s.labelKo : s.labelEn)}
+        </button>
+      `).join("");
+
+      els.stageHint.textContent = p.screenshots.length > 1 ? tr.hintMulti : tr.hintSingle;
+
+      els.lblOverview.textContent = tr.overview;
+      els.lblHighlights.textContent = tr.highlights;
+      els.lblCategory.textContent = tr.category;
+      els.lblStack.textContent = tr.stack;
+      els.lblLicense.textContent = tr.license;
+      els.lblStatus.textContent = tr.visibility;
+      els.lblFormats.textContent = tr.formats;
+      els.lblValidation.textContent = tr.validation;
+
+      els.modalSummary.textContent = state.lang === "ko" ? p.summaryKo : p.summaryEn;
+      const highs = state.lang === "ko" ? p.highlightsKo : p.highlightsEn;
+      els.modalHighlights.innerHTML = highs.map((h) => `<li>${escapeHtml(h)}</li>`).join("");
+
+      els.metaCategory.textContent = catLabel(p.category);
+      els.metaStack.textContent = p.stack;
+      els.metaLicense.textContent = p.license;
+      els.metaVisibility.textContent = p.visibility === "private-prep" ? tr.privateLabel : tr.publicLabel;
+      els.metaFormats.textContent = p.formats.join(" · ");
+      els.modalValidation.textContent = state.lang === "ko" ? p.validationKo : p.validationEn;
+
+      els.modalGithub.href = p.githubUrl;
+      els.modalGithubText.textContent = tr.openGithub;
+    }
+
+    function openModal(pluginId) {
+      state.activePluginId = pluginId;
+      state.activeShotIdx = 0;
+      renderModal();
+      els.modalBackdrop.classList.add("open");
+      document.body.classList.add("modal-open");
+      els.closeModalBtn.focus();
+    }
+
+    function closeModal() {
+      state.activePluginId = null;
+      els.modalBackdrop.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    function stepPlugin(delta) {
+      const list = getFilteredPlugins();
+      if (!list.length) return;
+      const idx = list.findIndex((p) => p.id === state.activePluginId);
+      const nextIdx = idx === -1 ? 0 : (idx + delta + list.length) % list.length;
+      state.activePluginId = list[nextIdx].id;
+      state.activeShotIdx = 0;
+      renderModal();
+    }
+
+    function renderAll() {
+      renderStaticText();
+      renderFilters();
+      renderGrid();
+      if (state.activePluginId) renderModal();
+    }
+
+    // Event bindings
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.lang;
+        try {
+          window.localStorage.setItem("eon-catalog-lang", state.lang);
+        } catch (_) {}
+        renderAll();
+      });
+    });
+
+    els.catTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      renderFilters();
+      renderGrid();
+    });
+
+    els.formatChips.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-format]");
+      if (!btn) return;
+      const val = btn.dataset.format;
+      state.format = state.format === val && val !== "All" ? "All" : val;
+      renderFilters();
+      renderGrid();
+    });
+
+    els.stackChips.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-stack]");
+      if (!btn) return;
+      const val = btn.dataset.stack;
+      state.stack = state.stack === val && val !== "all" ? "all" : val;
+      renderFilters();
+      renderGrid();
+    });
+
+    els.searchInput.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      renderGrid();
+    });
+
+    els.searchClear.addEventListener("click", () => {
+      state.query = "";
+      els.searchInput.value = "";
+      els.searchInput.focus();
+      renderGrid();
+    });
+
+    els.resetBtn.addEventListener("click", () => {
+      state.category = "All";
+      state.format = "All";
+      state.stack = "all";
+      state.query = "";
+      els.searchInput.value = "";
+      renderFilters();
+      renderGrid();
+    });
+
+    els.pluginGrid.addEventListener("click", (e) => {
+      const card = e.target.closest(".card[data-id]");
+      if (!card) return;
+      openModal(card.dataset.id);
+    });
+
+    els.shotTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-shot]");
+      if (!btn) return;
+      state.activeShotIdx = Number(btn.dataset.shot) || 0;
+      renderModal();
+    });
+
+    els.prevPluginBtn.addEventListener("click", () => stepPlugin(-1));
+    els.nextPluginBtn.addEventListener("click", () => stepPlugin(1));
+    els.closeModalBtn.addEventListener("click", closeModal);
+
+    els.modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === els.modalBackdrop) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (state.activePluginId) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeModal();
+          return;
+        }
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          const delta = e.key === "ArrowRight" ? 1 : -1;
+          const p = CATALOG.plugins.find((item) => item.id === state.activePluginId);
+          if (p && p.screenshots.length > 1 && !e.shiftKey) {
+            e.preventDefault();
+            state.activeShotIdx = (state.activeShotIdx + delta + p.screenshots.length) % p.screenshots.length;
+            renderModal();
+          } else {
+            e.preventDefault();
+            stepPlugin(delta);
+          }
+          return;
+        }
+      } else if (e.key === "/" && document.activeElement !== els.searchInput) {
+        e.preventDefault();
+        els.searchInput.focus();
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
