@@ -16,7 +16,7 @@
       --border-strong: rgba(237, 234, 226, 0.18);
       --text: #edeae2;
       --text-dim: #a6a39a;
-      --text-muted: #727069;
+      --text-muted: #8a877e;
       --accent: #e2a452;
       --accent-soft: rgba(226, 164, 82, 0.14);
       --accent-border: rgba(226, 164, 82, 0.42);
@@ -67,6 +67,14 @@
     button, input {
       font: inherit;
       color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .wrap {
@@ -245,7 +253,6 @@
       padding: 10px 36px 10px 36px;
       font-size: 14px;
       color: var(--text);
-      outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
@@ -342,8 +349,12 @@
 
     .cat-count {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
       opacity: 0.78;
+    }
+
+    .filter-panel summary {
+      display: none;
     }
 
     .sub-filters {
@@ -365,7 +376,7 @@
 
     .filter-label {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-muted);
@@ -379,7 +390,7 @@
       padding: 4px 9px;
       border-radius: var(--radius-sm);
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
       cursor: pointer;
       transition: all 0.14s ease;
     }
@@ -473,7 +484,6 @@
 
     .card:hover,
     .card:focus-visible {
-      outline: none;
       transform: translateY(-2px);
       border-color: var(--accent-border);
       background: var(--bg-hover);
@@ -520,7 +530,7 @@
 
     .media-badge {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.04em;
       padding: 3px 7px;
@@ -567,7 +577,7 @@
 
     .card-cat {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--accent);
@@ -596,7 +606,7 @@
 
     .pill {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
       padding: 2px 7px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
@@ -612,7 +622,7 @@
       padding-top: 10px;
       border-top: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-muted);
     }
 
@@ -646,18 +656,27 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      border: 0;
+      color: inherit;
       background: rgba(5, 7, 10, 0.84);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      z-index: 100;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
     }
 
-    .modal-backdrop.open {
+    .modal-backdrop[open] {
       display: flex;
+    }
+
+    .modal-backdrop::backdrop {
+      background: none;
     }
 
     .modal {
@@ -744,6 +763,7 @@
     }
 
     .stage-wrap {
+      flex-shrink: 0;
       background: var(--bg-stage);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -784,7 +804,7 @@
 
     .stage-hint {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-muted);
     }
 
@@ -827,7 +847,7 @@
 
     .section-label {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-muted);
@@ -964,6 +984,52 @@
     .footer-links a:hover {
       color: var(--accent);
     }
+
+    @media (max-width: 680px) {
+      button,
+      input,
+      summary,
+      .cta-link,
+      .footer-links a {
+        min-width: 44px;
+        min-height: 44px;
+      }
+      .icon-btn {
+        min-width: 44px;
+      }
+      .modal-bar-left {
+        flex-wrap: wrap;
+        gap: 0 10px;
+      }
+      .footer-links a {
+        display: inline-flex;
+        align-items: center;
+      }
+      .search-input {
+        padding-right: 48px;
+      }
+      .search-clear {
+        right: 0;
+      }
+      .cat-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        /* room for the focus ring, which overflow would clip */
+        margin: -4px;
+        padding: 4px;
+      }
+      .cat-tab {
+        flex-shrink: 0;
+      }
+      .filter-panel summary {
+        display: list-item;
+        line-height: 44px;
+        font-size: 13px;
+        color: var(--text-dim);
+        cursor: pointer;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1009,16 +1075,19 @@
 
       <div class="controls">
         <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Categories"></div>
-        <div class="sub-filters">
-          <div class="filter-group">
-            <span class="filter-label" id="formatLabel">Format</span>
-            <div class="filter-group" id="formatChips"></div>
+        <details class="filter-panel" id="filterPanel">
+          <summary id="filterSummary">Format · Stack</summary>
+          <div class="sub-filters">
+            <div class="filter-group">
+              <span class="filter-label" id="formatLabel">Format</span>
+              <div class="filter-group" id="formatChips"></div>
+            </div>
+            <div class="filter-group">
+              <span class="filter-label" id="stackLabel">Stack</span>
+              <div class="filter-group" id="stackChips"></div>
+            </div>
           </div>
-          <div class="filter-group">
-            <span class="filter-label" id="stackLabel">Stack</span>
-            <div class="filter-group" id="stackChips"></div>
-          </div>
-        </div>
+        </details>
       </div>
 
       <div class="results-bar">
@@ -1040,7 +1109,7 @@
     </div>
   </footer>
 
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <dialog class="modal-backdrop" id="modalBackdrop" aria-labelledby="modalTitle">
     <div class="modal">
       <div class="modal-bar">
         <div class="modal-bar-left">
@@ -1114,7 +1183,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <script>
     const CATALOG = {
@@ -1924,6 +1993,8 @@
       searchInput: document.getElementById("searchInput"),
       searchClear: document.getElementById("searchClear"),
       catTabs: document.getElementById("catTabs"),
+      filterPanel: document.getElementById("filterPanel"),
+      filterSummary: document.getElementById("filterSummary"),
       formatLabel: document.getElementById("formatLabel"),
       formatChips: document.getElementById("formatChips"),
       stackLabel: document.getElementById("stackLabel"),
@@ -2028,6 +2099,7 @@
       els.heroTitle.textContent = tr.heroTitle;
       els.heroDesc.textContent = tr.heroDesc;
       els.searchInput.placeholder = tr.searchPlaceholder;
+      els.filterSummary.textContent = `${tr.format} · ${tr.stack}`;
       els.formatLabel.textContent = tr.format;
       els.stackLabel.textContent = tr.stack;
       els.resetBtn.textContent = tr.reset;
@@ -2139,11 +2211,14 @@
       els.modalImg.src = shot.src;
       els.modalImg.alt = `${p.name} — ${state.lang === "ko" ? shot.labelKo : shot.labelEn}`;
 
+      const shotTabFocused = els.shotTabs.contains(document.activeElement);
       els.shotTabs.innerHTML = p.screenshots.map((s, idx) => `
         <button type="button" class="shot-tab${idx === shotIdx ? " active" : ""}" data-shot="${idx}">
           ${escapeHtml(state.lang === "ko" ? s.labelKo : s.labelEn)}
         </button>
       `).join("");
+
+      if (shotTabFocused) els.shotTabs.children[shotIdx].focus();
 
       els.stageHint.textContent = p.screenshots.length > 1 ? tr.hintMulti : tr.hintSingle;
 
@@ -2173,19 +2248,20 @@
       els.modalGithubText.textContent = tr.openGithub;
     }
 
-    function openModal(pluginId) {
-      state.activePluginId = pluginId;
+    let openerCard = null;
+
+    function openModal(card) {
+      openerCard = card;
+      state.activePluginId = card.dataset.id;
       state.activeShotIdx = 0;
       renderModal();
-      els.modalBackdrop.classList.add("open");
+      els.modalBackdrop.showModal();
       document.body.classList.add("modal-open");
       els.closeModalBtn.focus();
     }
 
     function closeModal() {
-      state.activePluginId = null;
-      els.modalBackdrop.classList.remove("open");
-      document.body.classList.remove("modal-open");
+      els.modalBackdrop.close();
     }
 
     function stepPlugin(delta) {
@@ -2267,7 +2343,7 @@
     els.pluginGrid.addEventListener("click", (e) => {
       const card = e.target.closest(".card[data-id]");
       if (!card) return;
-      openModal(card.dataset.id);
+      openModal(card);
     });
 
     els.shotTabs.addEventListener("click", (e) => {
@@ -2285,13 +2361,15 @@
       if (e.target === els.modalBackdrop) closeModal();
     });
 
+    // Native Esc closes without going through closeModal, so clean up here.
+    els.modalBackdrop.addEventListener("close", () => {
+      state.activePluginId = null;
+      document.body.classList.remove("modal-open");
+      openerCard.focus();
+    });
+
     document.addEventListener("keydown", (e) => {
       if (state.activePluginId) {
-        if (e.key === "Escape") {
-          e.preventDefault();
-          closeModal();
-          return;
-        }
         if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
           const delta = e.key === "ArrowRight" ? 1 : -1;
           const p = CATALOG.plugins.find((item) => item.id === state.activePluginId);
@@ -2310,6 +2388,13 @@
         els.searchInput.focus();
       }
     });
+
+    const mobileQuery = window.matchMedia("(max-width: 680px)");
+    const syncFilterPanel = () => {
+      els.filterPanel.open = !mobileQuery.matches;
+    };
+    mobileQuery.addEventListener("change", syncFilterPanel);
+    syncFilterPanel();
 
     renderAll();
   </script>
