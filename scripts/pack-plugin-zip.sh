@@ -2,7 +2,7 @@
 # Usage: pack-plugin-zip.sh <output.zip> <LICENSE> <bundle.vst3|.component|.clap|.app>...
 set -euo pipefail
 
-fail() { print -u2 "$1"; exit 1; }
+fail() { print -ru2 -- "$1"; exit 1; }
 
 (( $# >= 3 )) || fail "Usage: ${0:t} <output.zip> <LICENSE> <bundle.vst3|.component|.clap|.app>..."
 
@@ -12,11 +12,14 @@ license="$2"
 shift 2
 
 [[ "$zip_path" == *.zip ]] || fail "Output must end in .zip: $zip_path"
+[[ -n "${zip_path:t:r}" ]] || fail "Output must have a filename before .zip: $zip_path"
 [[ -f "$install_txt" ]] || fail "Missing install notes: $install_txt"
 [[ -f "$license" ]] || fail "Missing license: $license"
 
 work="$(mktemp -d "${TMPDIR:-/tmp}/pack-plugin-zip.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 stage="$work/${zip_path:t:r}"
 mkdir "$stage"
 
@@ -38,8 +41,8 @@ find "$stage" -name .DS_Store -delete
 ditto -c -k --norsrc --noextattr --noqtn --keepParent "$stage" "$work/out.zip"
 listing="$(unzip -Z1 "$work/out.zip")"
 [[ "$listing" != *__MACOSX* ]] || fail "Archive contains __MACOSX metadata"
-[[ "$listing" == *"/INSTALL.txt"* ]] || fail "Archive is missing INSTALL.txt"
+[[ $'\n'"$listing"$'\n' == *$'\n'"${zip_path:t:r}/INSTALL.txt"$'\n'* ]] || fail "Archive is missing INSTALL.txt"
 
 mkdir -p "${zip_path:h}"
 mv -f "$work/out.zip" "$zip_path"
-print "Created $zip_path"
+print -r -- "Created $zip_path"

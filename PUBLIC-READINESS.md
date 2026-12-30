@@ -66,12 +66,14 @@ The owner chose a free open-source rollout. Assigned licenses:
 
 ## 5. Per-Repository Readiness Matrix
 
+All macOS bundles across the 18 repositories remain ad-hoc signed and unnotarized (see §4.2); the table below tracks remaining per-repository validation items.
+
 | Repository | Visibility | License | Remaining Items |
 | --- | --- | --- | --- |
-| [`eon-scope`](https://github.com/EEF-SOWA/eon-scope) | Public | ISC (VST3: GPL-3.0) | Signing/notarization for binaries; DAW check |
-| [`eon-eq`](https://github.com/EEF-SOWA/eon-eq) | Public | MIT | Signing/notarization for app + HAL driver |
-| [`Fullteq`](https://github.com/EEF-SOWA/Fullteq) | Public | AGPL-3.0 | Signing/notarization; multi-DAW verification |
-| [`seedspace`](https://github.com/EEF-SOWA/seedspace) | Public | GPL-3.0-or-later | Signing/notarization; DAW check |
+| [`eon-scope`](https://github.com/EEF-SOWA/eon-scope) | Public | ISC (VST3: GPL-3.0) | DAW check |
+| [`eon-eq`](https://github.com/EEF-SOWA/eon-eq) | Public | MIT | Manual Core Audio device check |
+| [`Fullteq`](https://github.com/EEF-SOWA/Fullteq) | Public | AGPL-3.0 | Multi-DAW verification |
+| [`seedspace`](https://github.com/EEF-SOWA/seedspace) | Public | GPL-3.0-or-later | DAW check |
 | [`eon-audio-god`](https://github.com/EEF-SOWA/eon-audio-god) | Public | GPL-3.0 (JUCE AGPLv3) | DAW check |
 | [`Mini-EEF`](https://github.com/EEF-SOWA/Mini-EEF) | Public | GPL-3.0 (JUCE AGPLv3) | DAW check |
 | [`neural-track`](https://github.com/EEF-SOWA/neural-track) | Public | ISC | DAW + listening tests; WIP |
@@ -80,9 +82,9 @@ The owner chose a free open-source rollout. Assigned licenses:
 | [`chordia`](https://github.com/EEF-SOWA/chordia) | Public | GPL-3.0-or-later | DAW check |
 | [`sumzero`](https://github.com/EEF-SOWA/sumzero) | Public | ISC (VST3: GPL-3.0) | Re-verify M4L + DAW |
 | [`pocket23`](https://github.com/EEF-SOWA/pocket23) | Public | ISC (VST3: GPL-3.0) | DAW check |
-| [`aoi-yume`](https://github.com/EEF-SOWA/aoi-yume) | Public | AGPL-3.0 | Run `auval` on installed build |
+| [`aoi-yume`](https://github.com/EEF-SOWA/aoi-yume) | Public | AGPL-3.0 | Run `auval` on installed build; DAW check |
 | [`ii76`](https://github.com/EEF-SOWA/ii76) | Public | MIT | DAW check |
 | [`mu-12z`](https://github.com/EEF-SOWA/mu-12z) | Public | AGPL-3.0 | DAW check |
 | [`EEC`](https://github.com/EEF-SOWA/EEC) | Public | AGPL-3.0 | Run `auval`; DAW check |
 | [`YinYeng`](https://github.com/EEF-SOWA/YinYeng) | Public | AGPL-3.0 | DAW check |
-| [`seoul-dsp`](https://github.com/EEF-SOWA/seoul-dsp) | Public | AGPL-3.0 | DAW listening; signing/notarization |
+| [`seoul-dsp`](https://github.com/EEF-SOWA/seoul-dsp) | Public | AGPL-3.0 | DAW listening |

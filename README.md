@@ -177,6 +177,7 @@
       <strong><a href="https://github.com/EEF-SOWA/ableton-cli">ableton-cli</a></strong><br>
       <sub>Ableton Live 12를 터미널과 MCP로 제어하는 CLI. 스크립트와 AI 에이전트용 고정 JSON 출력 지원 · CLI · Rust + Python Remote Script</sub>
     </td>
+    <td align="center" width="50%"></td>
   </tr>
 </table>
 

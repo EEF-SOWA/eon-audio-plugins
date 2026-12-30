@@ -177,6 +177,7 @@ Unified catalog of all **20 audio plugins, synthesizers, and utilities** across 
       <strong><a href="https://github.com/EEF-SOWA/ableton-cli">ableton-cli</a></strong><br>
       <sub>Command-line and MCP control for Ableton Live 12, with stable JSON output for scripts and AI agents · CLI · Rust + Python Remote Script</sub>
     </td>
+    <td align="center" width="50%"></td>
   </tr>
 </table>
 
