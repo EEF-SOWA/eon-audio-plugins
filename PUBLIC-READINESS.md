@@ -49,7 +49,7 @@ The owner chose a free open-source rollout. Assigned licenses:
 - [x] **`neural-track` (`Neural Track` / `Neural Track Send`)**: **148 workspace tests pass** (0 failed, 2 ignored); `cargo clippy --workspace --all-targets -- -D warnings` reports 0 warnings. `pluginval` strictness 10 passes on both VST3 plugins, and `clap-validator` passes on both CLAP plugins (34 passed, 0 failed each). The 2 earlier `Neural Track Send` failures are fixed; it now has `Role` and `Send` parameters with instant slot release/re-claim. Still early WIP (0.1.0).
 
 ### 4.2 Pending format validation & DAW verification
-- [ ] **`auval` not yet run on latest revision**: `aoi-yume` (cached AU conflict), `EEC`.
+- [x] **`auval` verified across all AU plugins with `EONA`**: `aoi-yume` (`aumu AoYu EONA`) and `EEC` / `EEC Bus` (`aufx Eecc EONA`, `aufx Eecb EONA`) passed (2026-12-31).
 - [ ] **Live DAW host & listening tests pending on current revision**: Nearly all repos (except `Fullteq` on Ableton Live 12.4.6 and older revisions of `va-pirus`).
 - [ ] **macOS Developer ID Signing & Notarization**: All macOS plugin bundles and installers across the suite are currently **ad-hoc signed (`codesign --sign -`) and unnotarized**, so Gatekeeper will block downloads on other Macs until an Apple Developer ID signing/notarization pipeline is configured.
 
@@ -82,9 +82,9 @@ All macOS bundles across the 18 repositories remain ad-hoc signed and unnotarize
 | [`chordia`](https://github.com/EEF-SOWA/chordia) | Public | GPL-3.0-or-later | DAW check |
 | [`sumzero`](https://github.com/EEF-SOWA/sumzero) | Public | ISC (VST3: GPL-3.0) | Re-verify M4L + DAW |
 | [`pocket23`](https://github.com/EEF-SOWA/pocket23) | Public | ISC (VST3: GPL-3.0) | DAW check |
-| [`aoi-yume`](https://github.com/EEF-SOWA/aoi-yume) | Public | AGPL-3.0 | Run `auval` on installed build; DAW check |
+| [`aoi-yume`](https://github.com/EEF-SOWA/aoi-yume) | Public | AGPL-3.0 | DAW check |
 | [`ii76`](https://github.com/EEF-SOWA/ii76) | Public | MIT | DAW check |
 | [`mu-12z`](https://github.com/EEF-SOWA/mu-12z) | Public | AGPL-3.0 | DAW check |
-| [`EEC`](https://github.com/EEF-SOWA/EEC) | Public | AGPL-3.0 | Run `auval`; DAW check |
+| [`EEC`](https://github.com/EEF-SOWA/EEC) | Public | AGPL-3.0 | DAW check |
 | [`YinYeng`](https://github.com/EEF-SOWA/YinYeng) | Public | AGPL-3.0 | DAW check |
 | [`seoul-dsp`](https://github.com/EEF-SOWA/seoul-dsp) | Public | AGPL-3.0 | DAW listening |

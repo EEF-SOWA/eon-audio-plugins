@@ -389,8 +389,8 @@
         "모노/스테레오 지원, 48 kHz 기준 35샘플 호스트 레이턴시 보고",
         "DEMO 에디션 빌드 옵션 및 JUCE 없는 DSP 코어 단독 테스트 타깃 지원"
       ],
-      "validationEn": "DSP, registry, link, and offscreen UI tests pass; pluginval strictness 10 passes on both VST3 plug-ins (including editor checks). auval and DAW listening tests pending.",
-      "validationKo": "DSP·레지스트리·링크·오프스크린 UI 테스트 및 양쪽 VST3 pluginval strictness 10(에디터 포함) 통과. auval 및 DAW 청음 테스트 대기 중."
+      "validationEn": "DSP, registry, link, and offscreen UI tests pass; pluginval strictness 10 (VST3 & AU), auval (aufx Eecc/Eecb EONA), and linecheck pass. DAW listening pending.",
+      "validationKo": "DSP·레지스트리·링크·오프스크린 UI 테스트 및 양쪽 VST3/AU pluginval strictness 10, auval(aufx Eecc/Eecb EONA), linecheck 통과. DAW 청음 테스트 대기 중."
     },
     {
       "id": "neural-track",
@@ -537,8 +537,8 @@
         "1×~8× 오버샘플링 마스터 버스(테이프 드라이브 → 웨이브폴더 → 공진 LPF)",
         "제로 레이턴시 포스트 버스 컴프레서, 스테레오 FX, 헤드리스 `ui_shot` 렌더러"
       ],
-      "validationEn": "217/217 CTest checks pass (DSP, SF2, rompler, pluginval VST3 strictness 10), ad-hoc codesign & packaging fixture pass. AU auval on updated bundle & REAPER listening pending.",
-      "validationKo": "CTest 217/217(DSP·SF2·롬플러·pluginval VST3 strictness 10) 및 패키징/코드사인 검증 통과. 최신 AU `auval` 및 REAPER 청음 대기 중."
+      "validationEn": "217/217 CTest checks pass (DSP, SF2, rompler), ad-hoc codesign & packaging fixture pass, pluginval strictness 10 (VST3 & AU), auval (aumu AoYu EONA), and linecheck pass. DAW listening pending.",
+      "validationKo": "CTest 217/217(DSP·SF2·롬플러), 패키징/코드사인 검증, pluginval strictness 10(VST3/AU), auval(aumu AoYu EONA), linecheck 통과. DAW 청음 대기 중."
     },
     {
       "id": "va-pirus",
