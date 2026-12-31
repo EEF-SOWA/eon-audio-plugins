@@ -45,7 +45,7 @@ The owner chose a free open-source rollout. Assigned licenses:
 ## 4. Functional, Validation & Release Blockers
 
 ### 4.1 Automated tests
-- [x] **`seoul-dsp` (`SEOUL DSP`)**: clean Universal 2 Release build; **19/19 CTest pass** (`InitPatch` **−17.9 LUFS** against the −18 ± 1 target, `FactoryPreset` 12/12). Per-channel Mod Wheel (CC1), Polyphonic/Channel Aftertouch, CC121 Reset All Controllers, and learned-CC1 suppression are covered. `pluginval` strictness 10 passes on VST3 and AU, `auval -v aumu Hwbl Eona` succeeds, and `CpuBench` 16-voice dense runs at 2.85x realtime.
+- [x] **`seoul-dsp` (`SEOUL DSP`)**: clean Universal 2 Release build; **19/19 CTest pass** (`InitPatch` **−17.9 LUFS** against the −18 ± 1 target, `FactoryPreset` 12/12). Per-channel Mod Wheel (CC1), Polyphonic/Channel Aftertouch, CC121 Reset All Controllers, and learned-CC1 suppression are covered. `pluginval` strictness 10 passes on VST3 and AU, `auval -v aumu Hwbl EONA` succeeds, and `CpuBench` 16-voice dense runs at 2.85x realtime.
 - [x] **`neural-track` (`Neural Track` / `Neural Track Send`)**: **148 workspace tests pass** (0 failed, 2 ignored); `cargo clippy --workspace --all-targets -- -D warnings` reports 0 warnings. `pluginval` strictness 10 passes on both VST3 plugins, and `clap-validator` passes on both CLAP plugins (34 passed, 0 failed each). The 2 earlier `Neural Track Send` failures are fixed; it now has `Role` and `Send` parameters with instant slot release/re-claim. Still early WIP (0.1.0).
 
 ### 4.2 Pending format validation & DAW verification

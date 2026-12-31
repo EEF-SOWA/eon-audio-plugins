@@ -194,8 +194,8 @@
         "PDC 정렬 병렬 믹스와 1×/2×/4× 오버샘플링 홀수/짝수 배음 새추레이션",
         "모노(1-1)·스테레오(2-2) 지원 VST3, AU, Standalone 번들"
       ],
-      "validationEn": "13/13 offline DSP test suites pass, pluginval strictness 10 (VST3) passes, auval (aufx Ee11 EEFL) passes, Rust UI prototype 24/24 tests + clippy clean. Live DAW & blind A/B pending.",
-      "validationKo": "오프라인 DSP 테스트 스위트 13/13 통과, pluginval strictness 10(VST3) 및 auval(aufx Ee11 EEFL) 통과, Rust UI 프로토타입 24/24 테스트 통과. 라이브 DAW·블라인드 A/B 대기 중."
+      "validationEn": "13/13 offline DSP test suites pass, pluginval strictness 10 (VST3) passes, auval (aufx Ee11 EONA) passes, Rust UI prototype 24/24 tests + clippy clean. Live DAW & blind A/B pending.",
+      "validationKo": "오프라인 DSP 테스트 스위트 13/13 통과, pluginval strictness 10(VST3) 및 auval(aufx Ee11 EONA) 통과, Rust UI 프로토타입 24/24 테스트 통과. 라이브 DAW·블라인드 A/B 대기 중."
     },
     {
       "id": "mu-12z",
@@ -231,8 +231,8 @@
         "선택형 출력 트랜스포머 아이언 착색 및 리니어 페이즈 FIR 오버샘플링",
         "위상 정렬 드라이 딜레이 라인, VU 발리스틱, 모노/스테레오 버스 지원"
       ],
-      "validationEn": "15/15 CTest DSP & processor suites pass, pluginval strictness 10 (VST3 & AU) passes, auval (aufx Eonc EEFL) passes. Interactive DAW session pending.",
-      "validationKo": "CTest DSP·프로세서 테스트 15/15 통과, pluginval strictness 10(VST3/AU) 및 auval(aufx Eonc EEFL) 통과. 라이브 DAW 세션 확인 대기 중."
+      "validationEn": "15/15 CTest DSP & processor suites pass, pluginval strictness 10 (VST3 & AU) passes, auval (aufx Eonc EONA) passes. Interactive DAW session pending.",
+      "validationKo": "CTest DSP·프로세서 테스트 15/15 통과, pluginval strictness 10(VST3/AU) 및 auval(aufx Eonc EONA) 통과. 라이브 DAW 세션 확인 대기 중."
     },
     {
       "id": "silk",
@@ -611,8 +611,8 @@
         "한 화면에서 제어하는 내장 딜레이·코러스·리버브",
         "GPL-3.0 라이선스(JUCE 8.0.14 AGPLv3), macOS(VST3·AU·Standalone) 및 Windows x64 지원"
       ],
-      "validationEn": "6/6 CTest suites pass (preset state, real-time contract, numeric DSP, harmonics, MIDI, editor layout), pluginval strictness 10 (VST3 & AU) passes, auval (aumu MnEf EEFL) passes. DAW listening pending.",
-      "validationKo": "CTest 6/6(프리셋·실시간 계약·수치 DSP·배음·MIDI·레이아웃), pluginval strictness 10(VST3/AU), auval(aumu MnEf EEFL) 통과. DAW 청음 테스트 대기 중."
+      "validationEn": "6/6 CTest suites pass (preset state, real-time contract, numeric DSP, harmonics, MIDI, editor layout), pluginval strictness 10 (VST3 & AU) passes, auval (aumu MnEf EONA) passes. DAW listening pending.",
+      "validationKo": "CTest 6/6(프리셋·실시간 계약·수치 DSP·배음·MIDI·레이아웃), pluginval strictness 10(VST3/AU), auval(aumu MnEf EONA) 통과. DAW 청음 테스트 대기 중."
     },
     {
       "id": "seoul-dsp",
@@ -650,8 +650,8 @@
         "채널별 모드 휠(CC1), 채널/폴리포닉 애프터터치, CC121 Reset All Controllers 지원",
         "MIDI CC Learn(CC1을 학습시키면 기본 모드 휠 동작은 해제), 팩토리 프리셋 12종, A/B 비교, 90가지 비주얼 에디터 룩"
       ],
-      "validationEn": "Clean Universal 2 Release build and 19/19 CTest pass (`InitPatch` -17.9 LUFS vs -18 ±1 target; all 12 factory presets pass). pluginval 1.0.4 strictness 10 passes on VST3 and AU; auval (aumu Hwbl Eona) passes. CpuBench 16-voice dense: 2.85x realtime. DAW session listening and Apple notarization pending.",
-      "validationKo": "Universal 2 클린 릴리스 빌드 및 CTest 19/19 통과(`InitPatch` -17.9 LUFS, 기준 -18 ±1, 팩토리 프리셋 12종 모두 통과). pluginval 1.0.4 strictness 10은 VST3·AU 모두 통과, auval(aumu Hwbl Eona) 통과. CpuBench 16보이스 dense 2.85배 실시간. DAW 세션 청음과 Apple 공증은 대기 중."
+      "validationEn": "Clean Universal 2 Release build and 19/19 CTest pass (`InitPatch` -17.9 LUFS vs -18 ±1 target; all 12 factory presets pass). pluginval 1.0.4 strictness 10 passes on VST3 and AU; auval (aumu Hwbl EONA) passes. CpuBench 16-voice dense: 2.85x realtime. DAW session listening and Apple notarization pending.",
+      "validationKo": "Universal 2 클린 릴리스 빌드 및 CTest 19/19 통과(`InitPatch` -17.9 LUFS, 기준 -18 ±1, 팩토리 프리셋 12종 모두 통과). pluginval 1.0.4 strictness 10은 VST3·AU 모두 통과, auval(aumu Hwbl EONA) 통과. CpuBench 16보이스 dense 2.85배 실시간. DAW 세션 청음과 Apple 공증은 대기 중."
     },
     {
       "id": "eon-scope",
